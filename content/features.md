@@ -121,8 +121,7 @@ nav: 2
 <section class="card">
 <h3>Check your PC</h3>
 <ul>
-<li>A quick guess about your Windows PC, made in your browser from what it shares, on the <a href="/how-will-it-run/">How will it run?</a> page.</li>
-<li>An exact check from a dxdiag file you choose. It is read in your browser and nothing is sent anywhere.</li>
+<li>A check from a dxdiag file you choose. It is read in your browser and nothing is sent anywhere.</li>
 <li>Every answer says "Tested on real hardware" or "Estimated", so you can see how far to trust it.</li>
 </ul>
 </section>

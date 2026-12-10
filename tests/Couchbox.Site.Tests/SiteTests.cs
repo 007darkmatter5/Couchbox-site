@@ -328,7 +328,9 @@ public class SiteTests
         Assert.Contains("accept=\".txt,text/plain\"", html);
         Assert.Contains("aria-live=\"polite\"", html);
         Assert.Contains("<noscript>", html);
-        Assert.Contains("<strong>Your file stays on this page.</strong> Nothing is uploaded or sent anywhere. We only read the hardware lines, and we throw away your PC's name and everything else personal.", html);
+        Assert.Contains("Your file stays in your browser and is never sent.", html);
+        Assert.DoesNotContain("level1-result", html);
+        Assert.Contains("Microsoft&#39;s help page", html.Replace("Microsoft's help page", "Microsoft&#39;s help page"));
         Assert.Contains("https://couchbox.app/how-will-it-run/", Read(o, "sitemap.xml"));
         var home = Read(o, "index.html");
         var nav = home[home.IndexOf("<nav aria-label=\"Main\">", StringComparison.Ordinal)..];

@@ -2,7 +2,6 @@
   "schema": "couchbox-hardware-ratings/1",
   "updated": "2026-12-10",
   "about": "One file for the 'How will it run?' page. The game-system lists below copy the TV's 'Status > What this box can run' lists (CanRunAudit in the Couchbox repo) word for word. Change both together.",
-
   "tested": [
     {
       "id": "geekom-it15",
@@ -11,10 +10,16 @@
       "cpuMatch": "Core(TM) Ultra 5 225H",
       "cpuThreads": 14,
       "gpuVendorId": "8086",
-      "gpuDeviceIds": ["7D51"],
+      "gpuDeviceIds": [
+        "7D51"
+      ],
       "couchboxVersion": "0.6.29",
       "testedOn": "2026-12-10",
-      "testedItems": ["drawing", "retro:nes", "hdmi"],
+      "testedItems": [
+        "drawing",
+        "retro:nes",
+        "hdmi"
+      ],
       "testedNotes": {
         "drawing": "Drawing with the Intel graphics chip worked on its own (Couchbox 0.6.29).",
         "retro:nes": "A NES game ran smooth at 60 frames a second, with the whole box about 99% idle.",
@@ -22,73 +27,312 @@
       }
     }
   ],
-
   "similarTo": {
     "tested": "geekom-it15",
     "description": "Intel Core Ultra processor with Intel Arc built-in graphics (same family as the tested GEEKOM IT15)",
     "cpuRegex": "Core(?:\\(TM\\))? Ultra",
     "gpuRegex": "Intel.*Arc"
   },
-
   "systems": [
-    { "id": "nes", "name": "NES", "weight": "light" },
-    { "id": "snes", "name": "SNES", "weight": "light" },
-    { "id": "gb", "name": "Game Boy", "weight": "light" },
-    { "id": "gbc", "name": "Game Boy Color", "weight": "light" },
-    { "id": "gba", "name": "Game Boy Advance", "weight": "light" },
-    { "id": "n64", "name": "Nintendo 64", "weight": "mid" },
-    { "id": "nds", "name": "Nintendo DS", "weight": "mid" },
-    { "id": "gamecube", "name": "GameCube", "weight": "heavy" },
-    { "id": "wii", "name": "Wii", "weight": "heavy" },
-    { "id": "3ds", "name": "3DS", "weight": "heavy" },
-    { "id": "sms", "name": "Master System", "weight": "light" },
-    { "id": "gg", "name": "Game Gear", "weight": "light" },
-    { "id": "genesis", "name": "Genesis", "weight": "light" },
-    { "id": "segacd", "name": "Sega CD", "weight": "light" },
-    { "id": "32x", "name": "32X", "weight": "light" },
-    { "id": "saturn", "name": "Saturn", "weight": "mid" },
-    { "id": "dreamcast", "name": "Dreamcast", "weight": "mid" },
-    { "id": "psx", "name": "PlayStation", "weight": "mid" },
-    { "id": "ps2", "name": "PlayStation 2", "weight": "heavy" },
-    { "id": "psp", "name": "PSP", "weight": "mid" },
-    { "id": "pce", "name": "PC Engine", "weight": "light" },
-    { "id": "pcecd", "name": "PC Engine CD", "weight": "light" },
-    { "id": "neogeo", "name": "Neo Geo", "weight": "light" },
-    { "id": "arcade", "name": "Arcade", "weight": "light" },
-    { "id": "mame", "name": "MAME", "weight": "mid" },
-    { "id": "atari2600", "name": "Atari 2600", "weight": "light" },
-    { "id": "dos", "name": "DOS", "weight": "light" },
-    { "id": "virtualboy", "name": "Virtual Boy", "weight": "light" },
-    { "id": "wonderswan", "name": "WonderSwan", "weight": "light" }
+    {
+      "id": "nes",
+      "name": "NES",
+      "weight": "light"
+    },
+    {
+      "id": "snes",
+      "name": "SNES",
+      "weight": "light"
+    },
+    {
+      "id": "gb",
+      "name": "Game Boy",
+      "weight": "light"
+    },
+    {
+      "id": "gbc",
+      "name": "Game Boy Color",
+      "weight": "light"
+    },
+    {
+      "id": "gba",
+      "name": "Game Boy Advance",
+      "weight": "light"
+    },
+    {
+      "id": "n64",
+      "name": "Nintendo 64",
+      "weight": "mid"
+    },
+    {
+      "id": "nds",
+      "name": "Nintendo DS",
+      "weight": "mid"
+    },
+    {
+      "id": "gamecube",
+      "name": "GameCube",
+      "weight": "heavy"
+    },
+    {
+      "id": "wii",
+      "name": "Wii",
+      "weight": "heavy"
+    },
+    {
+      "id": "3ds",
+      "name": "3DS",
+      "weight": "heavy"
+    },
+    {
+      "id": "sms",
+      "name": "Master System",
+      "weight": "light"
+    },
+    {
+      "id": "gg",
+      "name": "Game Gear",
+      "weight": "light"
+    },
+    {
+      "id": "genesis",
+      "name": "Genesis",
+      "weight": "light"
+    },
+    {
+      "id": "segacd",
+      "name": "Sega CD",
+      "weight": "light"
+    },
+    {
+      "id": "32x",
+      "name": "32X",
+      "weight": "light"
+    },
+    {
+      "id": "saturn",
+      "name": "Saturn",
+      "weight": "mid"
+    },
+    {
+      "id": "dreamcast",
+      "name": "Dreamcast",
+      "weight": "mid"
+    },
+    {
+      "id": "psx",
+      "name": "PlayStation",
+      "weight": "mid"
+    },
+    {
+      "id": "ps2",
+      "name": "PlayStation 2",
+      "weight": "heavy"
+    },
+    {
+      "id": "psp",
+      "name": "PSP",
+      "weight": "mid"
+    },
+    {
+      "id": "pce",
+      "name": "PC Engine",
+      "weight": "light"
+    },
+    {
+      "id": "pcecd",
+      "name": "PC Engine CD",
+      "weight": "light"
+    },
+    {
+      "id": "neogeo",
+      "name": "Neo Geo",
+      "weight": "light"
+    },
+    {
+      "id": "arcade",
+      "name": "Arcade",
+      "weight": "light"
+    },
+    {
+      "id": "mame",
+      "name": "MAME",
+      "weight": "mid"
+    },
+    {
+      "id": "atari2600",
+      "name": "Atari 2600",
+      "weight": "light"
+    },
+    {
+      "id": "dos",
+      "name": "DOS",
+      "weight": "light"
+    },
+    {
+      "id": "virtualboy",
+      "name": "Virtual Boy",
+      "weight": "light"
+    },
+    {
+      "id": "wonderswan",
+      "name": "WonderSwan",
+      "weight": "light"
+    }
   ],
-
   "gamesByClass": {
     "pc": {
-      "well": ["nes","snes","gb","gbc","gba","n64","nds","gamecube","sms","gg","genesis","segacd","32x","dreamcast","psx","psp","pce","pcecd","neogeo","arcade","atari2600","dos","virtualboy","wonderswan"],
-      "might": ["wii","ps2","saturn"],
-      "heavy": ["3ds"],
-      "notes": { "ps2": "lighter games only", "3ds": "not playable yet" },
+      "well": [
+        "nes",
+        "snes",
+        "gb",
+        "gbc",
+        "gba",
+        "n64",
+        "nds",
+        "gamecube",
+        "sms",
+        "gg",
+        "genesis",
+        "segacd",
+        "32x",
+        "dreamcast",
+        "psx",
+        "psp",
+        "pce",
+        "pcecd",
+        "neogeo",
+        "arcade",
+        "atari2600",
+        "dos",
+        "virtualboy",
+        "wonderswan"
+      ],
+      "might": [
+        "wii",
+        "ps2",
+        "saturn"
+      ],
+      "heavy": [
+        "3ds"
+      ],
+      "notes": {
+        "ps2": "lighter games only",
+        "3ds": "not playable yet"
+      },
       "listNote": "This list was written for a box like the GEEKOM IT15. A weaker PC might do less."
     },
     "pi4": {
-      "well": ["nes","snes","gb","gbc","gba","sms","gg","genesis","segacd","32x","psx","pce","pcecd","neogeo","arcade","atari2600","dos","virtualboy","wonderswan"],
-      "might": ["nds","n64","psp","saturn","dreamcast","mame"],
-      "heavy": ["gamecube","wii","ps2","3ds"],
-      "notes": { "psx": "at 1x" }
+      "well": [
+        "nes",
+        "snes",
+        "gb",
+        "gbc",
+        "gba",
+        "sms",
+        "gg",
+        "genesis",
+        "segacd",
+        "32x",
+        "psx",
+        "pce",
+        "pcecd",
+        "neogeo",
+        "arcade",
+        "atari2600",
+        "dos",
+        "virtualboy",
+        "wonderswan"
+      ],
+      "might": [
+        "nds",
+        "n64",
+        "psp",
+        "saturn",
+        "dreamcast",
+        "mame"
+      ],
+      "heavy": [
+        "gamecube",
+        "wii",
+        "ps2",
+        "3ds"
+      ],
+      "notes": {
+        "psx": "at 1x"
+      }
     },
     "pi5": {
-      "well": ["nes","snes","gb","gbc","gba","sms","gg","genesis","segacd","32x","psx","pce","pcecd","neogeo","arcade","atari2600","dos","virtualboy","wonderswan","nds","n64","psp"],
-      "might": ["saturn","dreamcast","mame","gamecube"],
-      "heavy": ["wii","ps2","3ds"],
-      "notes": { "psx": "at 1x", "psp": "at 1x", "gamecube": "lighter games only" }
+      "well": [
+        "nes",
+        "snes",
+        "gb",
+        "gbc",
+        "gba",
+        "sms",
+        "gg",
+        "genesis",
+        "segacd",
+        "32x",
+        "psx",
+        "pce",
+        "pcecd",
+        "neogeo",
+        "arcade",
+        "atari2600",
+        "dos",
+        "virtualboy",
+        "wonderswan",
+        "nds",
+        "n64",
+        "psp"
+      ],
+      "might": [
+        "saturn",
+        "dreamcast",
+        "mame",
+        "gamecube"
+      ],
+      "heavy": [
+        "wii",
+        "ps2",
+        "3ds"
+      ],
+      "notes": {
+        "psx": "at 1x",
+        "psp": "at 1x",
+        "gamecube": "lighter games only"
+      }
     },
     "vm": {
-      "well": ["nes","snes","gb","gbc","gba","sms","gg","genesis"],
+      "well": [
+        "nes",
+        "snes",
+        "gb",
+        "gbc",
+        "gba",
+        "sms",
+        "gg",
+        "genesis"
+      ],
       "might": [],
-      "heavy": ["n64","nds","gamecube","wii","psx","ps2","psp","saturn","dreamcast","arcade","mame","dos","3ds"]
+      "heavy": [
+        "n64",
+        "nds",
+        "gamecube",
+        "wii",
+        "psx",
+        "ps2",
+        "psp",
+        "saturn",
+        "dreamcast",
+        "arcade",
+        "mame",
+        "dos",
+        "3ds"
+      ]
     }
   },
-
   "rules": {
     "weakPc": {
       "maxThreads": 3,
@@ -98,10 +342,31 @@
     "softwareDrawing": {
       "text": "Couchbox only draws with the graphics chip on Intel graphics for now. With AMD and NVIDIA graphics it draws with the processor, and we have not tested that. The game lists still follow the TV's list, so the heavier systems may be slower than shown."
     },
-    "vmNames": ["VMware","VirtualBox","Hyper-V","QXL","Parallels","Virtio","Red Hat","Bochs","Microsoft Hyper-V"],
-    "ignoreGpuNames": ["Microsoft Basic Render","Microsoft Remote Display","Microsoft Basic Display","Remote Display","Citrix","Parsec","Virtual Display","Indirect Display","Meta Virtual","Oculus Virtual","DisplayLink"]
+    "vmNames": [
+      "VMware",
+      "VirtualBox",
+      "Hyper-V",
+      "QXL",
+      "Parallels",
+      "Virtio",
+      "Red Hat",
+      "Bochs",
+      "Microsoft Hyper-V"
+    ],
+    "ignoreGpuNames": [
+      "Microsoft Basic Render",
+      "Microsoft Remote Display",
+      "Microsoft Basic Display",
+      "Remote Display",
+      "Citrix",
+      "Parsec",
+      "Virtual Display",
+      "Indirect Display",
+      "Meta Virtual",
+      "Oculus Virtual",
+      "DisplayLink"
+    ]
   },
-
   "text": {
     "levelOneBanner": "This is a guess from what your browser tells us. For an exact answer, use the dxdiag check below.",
     "testedLabel": "Tested on real hardware",
@@ -183,7 +448,23 @@
       "hdmi": "4K and HDMI",
       "later": "Coming later"
     },
-    "groups": { "well": "Should run well", "might": "Might run", "heavy": "Too heavy" },
-    "comingLater": "Steam and MAME are not in Couchbox yet. Steam is only a plan. On built-in graphics, only light, older and indie games would be a fit."
+    "groups": {
+      "well": "Should run well",
+      "might": "Might run",
+      "heavy": "Too heavy"
+    },
+    "comingLater": "Steam and MAME are not in Couchbox yet. Steam is only a plan. On built-in graphics, only light, older and indie games would be a fit.",
+    "simple": {
+      "menusIntel": "Couchbox draws its menus with the graphics chip.",
+      "menusIntelTwo": "Couchbox would most likely draw with the Intel built-in graphics.",
+      "menusSoftware": "Couchbox would draw with the processor, which is slower than the graphics chip.",
+      "menusVm": "In a virtual machine, Couchbox draws with the processor.",
+      "plexIntel": "Intel Quick Sync can help Plex convert video. Not tested by us.",
+      "plexNvidia": "The NVIDIA card has NVENC, but Couchbox doesn't use it yet, so Plex would use the processor.",
+      "plexBoth": "This PC has Intel Quick Sync and NVIDIA NVENC. Couchbox uses the Intel one.",
+      "plexAmd": "Some AMD cards can help Plex convert video. Not tested by us.",
+      "plexNone": "Plex would use the processor for converting video.",
+      "plexVm": "A virtual machine is not a good box for Plex."
+    }
   }
 }
