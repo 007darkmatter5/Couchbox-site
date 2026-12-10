@@ -147,7 +147,7 @@ nav: 2
 <ul class="cards">
 <li class="card card-later"><span class="label-later">Not yet</span><h3>MAME arcade games</h3></li>
 <li class="card card-later"><span class="label-later">Not yet</span><h3>Steam games</h3><p>PC only. An early plan.</p></li>
-<li class="card card-later"><span class="label-later">Not yet</span><h3>A Media tile</h3></li>
+<li class="card card-later"><span class="label-later">Not yet</span><h3>A Media tile</h3><p>This tile will allow you to reference your Radarr, Sonarr and Lidarr instances and monitor their status and activities.</p></li>
 <li class="card card-later"><span class="label-later">Not yet</span><h3>A controller map</h3><p>Pick buttons for each game system. Being built now.</p></li>
 <li class="card card-later"><span class="label-later">Not yet</span><h3>"How will it run on my PC?"</h3><p>A check on this website.</p></li>
 </ul>
