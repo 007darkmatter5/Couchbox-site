@@ -58,7 +58,7 @@ To turn publishing on, add two repository secrets (Settings > Secrets and variab
 
 Until both exist, the workflow still builds and tests, then skips the deploy step with a notice.
 
-Optional repository variables: `SITE_INDEXABLE=true` at go-live (the default is a `noindex` site) and `SITE_BASE_URL` (default `https://couchbox.app`).
+Optional repository variables: since go-live (Dec 10, 2026) the deploy allows search engines by default; set `SITE_INDEXABLE=false` to turn indexing off again. `SITE_BASE_URL` sets the canonical address (default `https://couchbox.app`). The `pages.dev` addresses always send an `X-Robots-Tag: noindex` header (set in `_headers`).
 
 To publish right after a Couchbox release, send the event with a token that can write to this repo's contents: `gh api repos/007darkmatter5/Couchbox-site/dispatches -f event_type=couchbox-release`. Without it, the daily run picks the release up. GitHub pauses scheduled runs on a repo with no activity for 60 days, so a push or a manual run wakes it again.
 

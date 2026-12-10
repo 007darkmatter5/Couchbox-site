@@ -174,6 +174,12 @@ public static class SiteBuilder
 /css/*
   Cache-Control: public, max-age=3600
 
+https://:project.pages.dev/*
+  X-Robots-Tag: noindex
+
+https://:version.:project.pages.dev/*
+  X-Robots-Tag: noindex
+
 """;
 
     static void CopyDir(string src, string dst)
