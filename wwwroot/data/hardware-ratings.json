@@ -464,7 +464,91 @@
       "plexBoth": "This PC has Intel Quick Sync and NVIDIA NVENC. Couchbox uses the Intel one.",
       "plexAmd": "Some AMD cards can help Plex convert video. Not tested by us.",
       "plexNone": "Plex would use the processor for converting video.",
-      "plexVm": "A virtual machine is not a good box for Plex."
-    }
+      "plexVm": "A virtual machine is not a good box for Plex.",
+      "menusPi": "Couchbox is not tested on a real Raspberry Pi yet, and Retro Games is PC only for now.",
+      "plexPi": "A Raspberry Pi can't use hardware help to convert video for Plex.",
+      "retroPi": ""
+    },
+    "headlineApple": "Couchbox can't run on Apple-chip Macs.",
+    "headlinePi": "Couchbox has a Raspberry Pi image, but it has not been tested on a real Pi yet."
+  },
+  "picker": {
+    "cpu": [
+      {
+        "id": "intel-core",
+        "label": "Intel Core (i3, i5, i7, i9)",
+        "match": "Intel Core",
+        "threads": 8
+      },
+      {
+        "id": "intel-ultra",
+        "label": "Intel Core Ultra",
+        "match": "Intel Core Ultra",
+        "threads": 14
+      },
+      {
+        "id": "intel-other",
+        "label": "Other Intel (Pentium, Celeron, older)",
+        "match": "Intel Pentium",
+        "threads": 2
+      },
+      {
+        "id": "amd-ryzen",
+        "label": "AMD Ryzen",
+        "match": "AMD Ryzen",
+        "threads": 8
+      },
+      {
+        "id": "amd-other",
+        "label": "Other AMD",
+        "match": "AMD",
+        "threads": 4
+      }
+    ],
+    "gpu": [
+      {
+        "id": "intel-builtin",
+        "label": "Built-in Intel graphics",
+        "name": "Intel built-in graphics",
+        "vendorName": "Intel",
+        "integrated": true
+      },
+      {
+        "id": "intel-arc",
+        "label": "Intel Arc (separate card)",
+        "name": "Intel Arc",
+        "vendorName": "Intel",
+        "integrated": false
+      },
+      {
+        "id": "amd-builtin",
+        "label": "Built-in AMD graphics",
+        "name": "AMD Radeon Graphics",
+        "vendorName": "AMD",
+        "integrated": true
+      },
+      {
+        "id": "amd-card",
+        "label": "AMD Radeon (separate card)",
+        "name": "AMD Radeon",
+        "vendorName": "AMD",
+        "integrated": false
+      },
+      {
+        "id": "nvidia",
+        "label": "NVIDIA GeForce",
+        "name": "NVIDIA GeForce",
+        "vendorName": "NVIDIA",
+        "integrated": false
+      }
+    ],
+    "ram": [
+      2,
+      4,
+      8,
+      16,
+      32,
+      64
+    ]
   }
 }

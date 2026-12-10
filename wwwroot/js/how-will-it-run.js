@@ -56,6 +56,7 @@
     var t = S(), c = byId(res, 'drawing'), ov = byId(res, 'overall');
     var cls = res.machine.class;
     if (cls === 'arm' || cls === 'mac') return '';
+    if (cls === 'pi4' || cls === 'pi5') return t.menusPi;
     if (cls === 'vm') return t.menusVm;
     if (!c) return '';
     var joined = c.lines.join(' ');
@@ -68,6 +69,7 @@
     var t = S(), c = byId(res, 'plex');
     var cls = res.machine.class;
     if (cls === 'arm' || cls === 'mac' || !c) return '';
+    if (cls === 'pi4' || cls === 'pi5') return t.plexPi;
     var joined = c.lines.join(' ');
     var intel = /Quick Sync/.test(joined);
     var nvidia = /NVENC/.test(joined);
@@ -94,7 +96,12 @@
     return r;
   }
 
-  function gameGroups(games) {
+  // "Tested" only for the machine we really tested, and only when the file is a Windows dxdiag report.
+  function allowTested(profile) {
+    return !!profile && (!profile.source || profile.source === 'dxdiag') && !profile.estimateOnly && !profile.pi;
+  }
+
+  function gameGroups(games, profile) {
     var wrap = el('div', 'sgroups');
     [['well', 'Runs well'], ['might', 'Might run'], ['heavy', 'Too heavy']].forEach(function (g) {
       var list = games[g[0]] || [];
@@ -102,7 +109,7 @@
       var line = el('p', 'sgroup sgroup-' + g[0]);
       line.appendChild(el('span', 'sgroup-name', g[1] + ': '));
       var txt = list.map(function (x) {
-        return x.name + (x.note ? ' (' + x.note + ')' : '') + (x.tested ? ' (tested)' : '');
+        return x.name + (x.note ? ' (' + x.note + ')' : '') + (x.tested && allowTested(profile) ? ' (tested)' : '');
       }).join(', ');
       line.appendChild(document.createTextNode(txt));
       wrap.appendChild(line);
@@ -132,16 +139,26 @@
     var res = C.rate(profile, ratings, { level: 2 });
     var t = S();
     clear(resultBox);
+    if (res.machine.class === 'mac') {
+      var hh = el('h2', 'verdict-title', res.summary.headline);
+      hh.id = 'result-heading'; hh.setAttribute('tabindex', '-1');
+      resultBox.appendChild(hh);
+      return hh;
+    }
 
     // Headline + chip
     var head = el('div', 'verdict');
-    var h = el('h2', 'verdict-title', res.summary.headline);
+    var headlineText = (res.machine.class === 'pi4' || res.machine.class === 'pi5') && ratings.text.headlinePi ? ratings.text.headlinePi : res.summary.headline;
+    var h = el('h2', 'verdict-title', headlineText);
     h.id = 'result-heading';
     h.setAttribute('tabindex', '-1');
     head.appendChild(h);
     // The headline chip says "Tested" only for the machine we really tested; everything else is "Estimated".
-    var isTested = !!res.machine.tested;
-    if (!/will not start/i.test(res.summary.headline)) head.appendChild(chip(isTested ? 'tested' : 'estimated', isTested ? ratings.text.testedLabel : res.summary.labelText));
+    // "Tested on real hardware" only for the machine we really tested AND only from a dxdiag file.
+    // Files from Linux/Mac and "Pick my parts" always say "Estimated".
+    var isTested = !!res.machine.tested && allowTested(profile);
+    var chipText = isTested ? ratings.text.testedLabel : (profile.estimateOnly ? ratings.text.estimatedLabel : res.summary.labelText);
+    if (!/will not start/i.test(res.summary.headline)) head.appendChild(chip(isTested ? 'tested' : 'estimated', chipText));
     resultBox.appendChild(head);
 
     // One compact hardware line
@@ -159,7 +176,7 @@
     if (p) rows.appendChild(row('Plex playback', p));
     var g = res.games;
     if (g && (g.well.length + g.might.length + g.heavy.length)) {
-      rows.appendChild(row('Retro games', '', gameGroups(g)));
+      rows.appendChild(row('Retro games', '', gameGroups(g, profile)));
     }
     if (rows.childNodes.length) resultBox.appendChild(rows);
 
@@ -167,10 +184,12 @@
     var det = el('details', 'hw-details');
     det.appendChild(el('summary', null, 'Details'));
     var keptHead = el('h3', 'details-h', 'What we read from your file');
-    det.appendChild(keptHead);
-    det.appendChild(detectedTable(res.detected));
-    var n = parsed.dropped ? parsed.dropped.lines : 0;
-    det.appendChild(el('p', 'thrown-away', "Thrown away: your PC's name and other personal details, and " + n + ' other line' + (n === 1 ? '' : 's') + '.'));
+    if (parsed) {
+      det.appendChild(keptHead);
+      det.appendChild(detectedTable(res.detected));
+      var n = parsed.dropped ? parsed.dropped.lines : 0;
+      det.appendChild(el('p', 'thrown-away', "Thrown away: your PC's name and other personal details, and " + n + ' other line' + (n === 1 ? '' : 's') + '.'));
+    }
     // Caveats, short
     var notes = [];
     var ov = byId(res, 'overall');
@@ -237,7 +256,7 @@
         if (ratingsError) node = renderError("We couldn't load the rating data. Please reload the page and try again.");
         else {
           var dec = C.decodeBytes(new Uint8Array(buf));
-          var parsed = dec.error ? { ok: false, message: dec.message } : C.parseDxdiag(dec.text);
+          var parsed = dec.error ? { ok: false, message: dec.message } : C.parseProfileFile(dec.text);
           if (!parsed.ok) node = renderError(shortBad(parsed.message));
           else {
             try { node = renderResult(parsed.profile, parsed); }
@@ -253,8 +272,15 @@
     });
   }
 
+  var ROUTE_BAD = {
+    linux: 'That doesn\'t look like a Couchbox profile file. Run the command above and upload couchbox-profile.txt.',
+    noos: 'That doesn\'t look like a Couchbox profile file. Run the command above and upload couchbox-profile.txt.',
+    mac: 'That doesn\'t look like a Mac report. Run the command above and upload couchbox-profile.txt.'
+  };
+
   // Bad files get ONE plain line.
   function shortBad(msg) {
+    if (ROUTE_BAD[route] && !/language/i.test(msg || '') && !/empty/i.test(msg || '')) return ROUTE_BAD[route];
     if (/language we can't read/i.test(msg || '')) return "This looks like a dxdiag file in a Windows language we can't read yet. Try again with Windows set to English.";
     if (/empty/i.test(msg || '')) return "That file is empty. In dxdiag, click \"Save All Information...\" and use that .txt file.";
     return "That doesn't look like a dxdiag file. In dxdiag, click \"Save All Information...\" and use that .txt file.";
@@ -265,6 +291,106 @@
     fileInput.value = '';
     showReset(false);
     fileInput.focus();
+  }
+
+
+  /* ---------- "What computer is this?" switch ---------- */
+  var route = 'windows';
+  var routes = Array.prototype.slice.call(document.querySelectorAll('.route'));
+  var uploadBox = dropzone;
+  var privacyLine = document.getElementById('privacy-line');
+  var uploadLabel = document.getElementById('upload-label');
+
+  function setRoute(r) {
+    route = r;
+    routes.forEach(function (sec) { sec.hidden = sec.getAttribute('data-route') !== r; });
+    var noFile = r === 'pi' || r === 'parts';
+    uploadBox.hidden = noFile;
+    if (privacyLine) privacyLine.hidden = noFile;
+    if (uploadLabel) uploadLabel.textContent = (r === 'linux' || r === 'noos' || r === 'mac') ? 'Upload your profile file' : 'Upload your dxdiag file';
+    clear(resultBox);
+    fileInput.value = '';
+    showReset(false);
+    if (r === 'pi') showPi();
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll('input[name="kind"]'), function (radio) {
+    radio.addEventListener('change', function () { if (radio.checked) setRoute(radio.value); });
+  });
+
+  /* ---------- Raspberry Pi: no file ---------- */
+  function showPi() {
+    whenRatings(function () {
+      if (ratingsError) { renderError("We couldn't load the rating data. Please reload the page."); return; }
+      var sel = document.querySelector('input[name="pi"]:checked');
+      var pi = sel ? sel.value : 'pi4';
+      renderResult({ pi: pi, cpu: { name: pi === "pi5" ? "Raspberry Pi 5" : "Raspberry Pi 4" }, gpus: [], firmware: "unknown", os: {} }, null);
+    });
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('input[name="pi"]'), function (radio) {
+    radio.addEventListener('change', function () { if (radio.checked && route === 'pi') showPi(); });
+  });
+
+  /* ---------- Pick my parts: no file ---------- */
+  function fillSelect(sel, items, text) {
+    if (!sel) return;
+    items.forEach(function (it) {
+      var o = document.createElement('option');
+      o.value = it.id;
+      o.textContent = text(it);
+      sel.appendChild(o);
+    });
+  }
+  function setupParts() {
+    whenRatings(function () {
+      if (ratingsError || !ratings.picker) return;
+      fillSelect(document.getElementById('part-cpu'), ratings.picker.cpu, function (x) { return x.label; });
+      fillSelect(document.getElementById('part-gpu'), ratings.picker.gpu, function (x) { return x.label; });
+      fillSelect(document.getElementById('part-ram'), ratings.picker.ram.map(function (g) { return { id: String(g), gb: g }; }), function (x) { return x.gb + ' GB'; });
+      var ram = document.getElementById('part-ram');
+      if (ram) ram.value = '16';
+    });
+  }
+  function showParts() {
+    whenRatings(function () {
+      if (ratingsError || !ratings.picker) { renderError("We couldn't load the rating data. Please reload the page."); return; }
+      var cpu = ratings.picker.cpu.filter(function (x) { return x.id === document.getElementById('part-cpu').value; })[0] || ratings.picker.cpu[0];
+      var gpu = ratings.picker.gpu.filter(function (x) { return x.id === document.getElementById('part-gpu').value; })[0] || ratings.picker.gpu[0];
+      var gb = parseInt(document.getElementById('part-ram').value, 10) || 16;
+      var profile = {
+        estimateOnly: true,
+        cpu: { name: cpu.match, threads: cpu.threads },
+        ramMb: gb * 1024,
+        firmware: 'unknown',
+        os: {},
+        gpus: [{ name: gpu.name, vendorName: gpu.vendorName, vendorId: null, deviceId: null, integrated: gpu.integrated, dedicatedMb: null, mode: null }]
+      };
+      renderResult(profile, null);
+    });
+  }
+  var partsGo = document.getElementById('parts-go');
+  if (partsGo) partsGo.addEventListener('click', showParts);
+
+  /* ---------- copy buttons ---------- */
+  Array.prototype.forEach.call(document.querySelectorAll('.copy-btn'), function (btn) {
+    btn.addEventListener('click', function () {
+      var src = document.getElementById(btn.getAttribute('data-copy'));
+      if (!src) return;
+      var text = src.textContent;
+      var done = function () { var old = btn.textContent; btn.textContent = 'Copied'; setTimeout(function () { btn.textContent = old; }, 1500); };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, function () { selectText(src); });
+      } else selectText(src);
+    });
+  });
+  function selectText(node) {
+    try {
+      var range = document.createRange();
+      range.selectNodeContents(node);
+      var sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
+    } catch (e) { /* nothing */ }
   }
 
   /* ---------- wiring ---------- */
@@ -295,4 +421,5 @@
   window.addEventListener('drop', function (e) { e.preventDefault(); });
 
   loadRatings();
+  setupParts();
 })();

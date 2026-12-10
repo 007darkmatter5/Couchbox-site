@@ -17,7 +17,7 @@ path: /privacy/
 
 <h2>The "How will it run?" check</h2>
 <ul>
-<li>The check reads a dxdiag file that you choose. It keeps the hardware lines and throws away your PC's name and everything else personal.</li>
+<li>The check reads a dxdiag file, a Linux profile file or a Mac report that you choose. It keeps the hardware lines and throws away your PC's name and everything else personal.</li>
 <li>Both happen only in your browser. Nothing is sent, stored or logged by this site.</li>
 </ul>
 <p>You can read how it works in the open: the page's code is in <a href="https://github.com/007darkmatter5/Couchbox-site">this website on GitHub</a>.</p>

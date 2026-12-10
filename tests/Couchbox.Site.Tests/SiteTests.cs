@@ -346,8 +346,8 @@ public class SiteTests
     {
         var o = BuildTo(false);
         var html = Read(o, "how-will-it-run/index.html");
-        var a = html.IndexOf("<script src=\"/js/hwcheck.js\" defer></script>", StringComparison.Ordinal);
-        var b = html.IndexOf("<script src=\"/js/how-will-it-run.js\" defer></script>", StringComparison.Ordinal);
+        var a = html.IndexOf("<script src=\"/js/hwcheck.js?v=", StringComparison.Ordinal);
+        var b = html.IndexOf("<script src=\"/js/how-will-it-run.js?v=", StringComparison.Ordinal);
         Assert.True(a > 0 && b > a, "hwcheck.js must come first");
         Assert.True(a > html.IndexOf("</footer>", StringComparison.Ordinal), "scripts go at the end of the body");
         foreach (var f in Directory.GetFiles(o, "*.html", SearchOption.AllDirectories).Where(f => !f.Contains("how-will-it-run")))

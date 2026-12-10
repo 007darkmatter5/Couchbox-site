@@ -123,6 +123,7 @@ public static class SiteBuilder
 
         if (Directory.Exists(o.OutDir)) Directory.Delete(o.OutDir, true);
         Directory.CreateDirectory(o.OutDir);
+        SetAssetRoot(o.WwwRoot);
         if (Directory.Exists(o.WwwRoot)) CopyDir(o.WwwRoot, o.OutDir);
 
         var releases = Releases.Load(o);
@@ -197,6 +198,28 @@ https://:version.:project.pages.dev/*
             File.Copy(f, Path.Combine(dst, Path.GetRelativePath(src, f)), true);
     }
 
+    // Adds ?v=<content hash> to CSS/JS links, so a changed file gets a new address.
+    // Cloudflare caches /css and /js for hours (its Browser Cache TTL), and without this
+    // a new page could be paired with an old script.
+    static readonly Dictionary<string, string> AssetVersions = new();
+    static string AssetRoot = "wwwroot";
+    public static void SetAssetRoot(string root) { AssetRoot = root; AssetVersions.Clear(); }
+
+    static string Asset(string url)
+    {
+        if (!url.StartsWith('/')) return url;
+        var path = url.Split('?')[0];
+        if (!AssetVersions.TryGetValue(path, out var v))
+        {
+            var f = Path.Combine(AssetRoot, path.TrimStart('/').Replace('/', Path.DirectorySeparatorChar));
+            v = File.Exists(f)
+                ? Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(File.ReadAllBytes(f)))[..10].ToLowerInvariant()
+                : "";
+            AssetVersions[path] = v;
+        }
+        return v.Length == 0 ? url : path + "?v=" + v;
+    }
+
     static string E(string s) => WebUtility.HtmlEncode(s);
 
     const string Logo = "<svg class=\"logo\" viewBox=\"0 0 36 12\" width=\"36\" height=\"12\" aria-hidden=\"true\" focusable=\"false\"><rect x=\"1\" y=\"1\" width=\"9\" height=\"10\" rx=\"2.5\" fill=\"#171c27\" stroke=\"#6f7b90\"/><rect x=\"13.5\" y=\"1\" width=\"9\" height=\"10\" rx=\"2.5\" fill=\"#222a3b\" stroke=\"#8eb6ff\" stroke-width=\"2\"/><rect x=\"26\" y=\"1\" width=\"9\" height=\"10\" rx=\"2.5\" fill=\"#171c27\" stroke=\"#6f7b90\"/></svg>";
@@ -213,7 +236,7 @@ https://:version.:project.pages.dev/*
         if (o.NoIndex) sb.Append("<meta name=\"robots\" content=\"noindex\">\n");
         if (canonical) sb.Append("<link rel=\"canonical\" href=\"").Append(E(url)).Append("\">\n");
         sb.Append("<meta name=\"theme-color\" content=\"#07080c\">\n");
-        sb.Append("<link rel=\"icon\" href=\"/favicon.svg\" type=\"image/svg+xml\">\n<link rel=\"stylesheet\" href=\"/css/site.css\">\n");
+        sb.Append("<link rel=\"icon\" href=\"/favicon.svg\" type=\"image/svg+xml\">\n<link rel=\"stylesheet\" href=\"").Append(Asset("/css/site.css")).Append("\">\n");
         sb.Append("<meta property=\"og:type\" content=\"website\">\n<meta property=\"og:site_name\" content=\"Couchbox\">\n");
         sb.Append("<meta property=\"og:title\" content=\"").Append(E(full)).Append("\">\n");
         sb.Append("<meta property=\"og:description\" content=\"").Append(E(p.Description)).Append("\">\n");
@@ -236,7 +259,7 @@ https://:version.:project.pages.dev/*
         sb.Append("<footer class=\"site-footer\">\n<p><strong>Couchbox is early software.</strong></p>\n");
         sb.Append("<p><a href=\"").Append(GitHubRepo).Append("\">Couchbox on GitHub</a> · MIT licence · <a href=\"").Append(SiteRepo).Append("\">This website on GitHub</a> · <a href=\"/privacy/\">Privacy</a></p>\n</footer>\n");
         foreach (var src in p.Scripts.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries))
-            sb.Append("<script src=\"").Append(E(src)).Append("\" defer></script>\n");
+            sb.Append("<script src=\"").Append(E(Asset(src))).Append("\" defer></script>\n");
         sb.Append("</body>\n</html>\n");
         return sb.ToString();
     }

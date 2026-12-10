@@ -766,7 +766,8 @@
     var rows = [];
     function add(label, v) { if (v !== null && v !== undefined && v !== '') rows.push({ label: label, value: String(v) }); }
     if (!p) return rows;
-    if (p.os) { add('Windows', p.os.name); add('Windows build', p.os.build); add('Windows bits', p.os.bits); }
+    var osLabel = p.source === 'linux' ? 'Linux' : p.source === 'mac' ? 'System' : 'Windows';
+    if (p.os) { add(osLabel, p.os.name); add('Windows build', p.os.build); add('Windows bits', p.os.bits); }
     if (p.cpu) { add('Processor', p.cpu.name); add('Processor threads', p.cpu.threads); add('Processor speed', p.cpu.ghz ? p.cpu.ghz + ' GHz' : null); }
     add('Memory', p.ramMb ? p.ramMb + ' MB (about ' + Math.round(p.ramMb / 1024) + ' GB)' : null);
     add('Start mode', p.firmware === 'uefi' ? 'UEFI' : p.firmware === 'legacy' ? 'Old BIOS' : p.firmware === 'unknown' ? 'Not shown in the file' : null);
@@ -822,7 +823,11 @@
       if (!real.length && allGpus.length) m.onlyBasic = true;
       var vmWords = (ratings.rules.vmNames || []).map(lc);
       var hay = [p.systemMaker, p.systemModel].concat(allGpus.map(function (g) { return g.name; })).map(lc).join(' | ');
-      m.vm = vmWords.some(function (w) { return hay.indexOf(w) >= 0; });
+      m.vm = vmWords.some(function (w) { return hay.indexOf(w) >= 0; }) || p.hypervisor === true;
+      if (p.appleSilicon) m.mac = true;
+      if (p.arch && /^(aarch64|arm)/i.test(p.arch)) m.arm = true;
+      m.pi = p.pi === 'pi4' || p.pi === 'pi5' ? p.pi : null;
+      m.estimateOnly = p.estimateOnly === true;
       m.arm = /snapdragon|qualcomm|oryon|\barm\b|arm64|microsoft sq/i.test((m.cpuName || '') + ' ' + ((p.os && p.os.name) || ''));
       var mg = pickBest(real) || allGpus[0];
       if (mg && mg.mode) { m.screenText = modeText(mg.mode); }
@@ -839,14 +844,14 @@
       if (input.screen) { m.screenText = input.screen.w + ' x ' + input.screen.h; m.screenIsBrowser = true; }
       detected = describeGuess(input, m);
     }
-    var unsupported = m.arm || m.mac;
+    var unsupported = (m.arm && !m.pi) || m.mac;
     var unknownGpu = level === 1 && (m.hidden || m.softwareL1);
     var weak = (m.threads !== null && m.threads !== undefined && m.threads <= ratings.rules.weakPc.maxThreads) ||
       (m.ramGb !== null && m.ramGb !== undefined && m.ramGb <= ratings.rules.weakPc.maxRamGb);
-    var cls = unsupported ? (m.mac ? 'mac' : 'arm') : m.vm ? 'vm' : unknownGpu ? 'unknown' : 'pc';
+    var cls = m.pi ? m.pi : unsupported ? (m.mac ? 'mac' : 'arm') : m.vm ? 'vm' : unknownGpu ? 'unknown' : 'pc';
 
     // ---- tested / similar ----
-    var found = unsupported || m.vm ? null : findTested(m, ratings);
+    var found = unsupported || m.vm || m.pi || m.estimateOnly ? null : findTested(m, ratings);
     var testedEntry = found && found.exact && level === 2 ? found.entry : null;
     var similarEntry = null;
     if (!testedEntry && !unsupported && !m.vm) {
@@ -907,7 +912,8 @@
     if (weak && !unsupported) ov.push(ratings.rules.weakPc.text);
 
     var headline, ovStatus;
-    if (unsupported) { headline = T.headlineNo; ovStatus = 'bad'; }
+    if (m.mac) { headline = T.headlineApple || T.headlineNo; ovStatus = 'bad'; }
+    else if (unsupported) { headline = T.headlineNo; ovStatus = 'bad'; }
     else if (unknownGpu) { headline = T.headlineUnknown; ovStatus = 'info'; }
     else if (m.vm || m.firmware === 'legacy' || weak || !hasIntel || m.onlyBasic) { headline = T.headlineMaybe; ovStatus = 'maybe'; }
     else { headline = T.headlineGood; ovStatus = 'good'; }
@@ -974,7 +980,7 @@
     // (5) retro
     var games = { well: [], might: [], heavy: [], notes: [] };
     if (!unsupported) {
-      var gcls = m.vm ? 'vm' : 'pc';
+      var gcls = m.pi ? m.pi : m.vm ? 'vm' : 'pc';
       var nes = testedEntry && testedItems.indexOf('retro:nes') >= 0 ? { note: testedNotes['retro:nes'] || '' } : null;
       games = buildGames(gcls, ratings, weak && !m.vm, nes);
       var rt = [one('retroToday')];
@@ -1015,6 +1021,156 @@
     };
   }
 
+
+  /* ------------------------------------------------------------------ */
+  /* Couchbox profile files: Linux command output and Mac system_profiler */
+  /* ------------------------------------------------------------------ */
+  var PROFILE_MARKER = /^couchbox hardware profile 1\b/im;
+
+  function newProfile() {
+    return {
+      os: { name: null, build: null, bits: null },
+      cpu: { name: null, threads: null, ghz: null },
+      ramMb: null, firmware: 'unknown', systemMaker: null, systemModel: null, directx: null, gpus: []
+    };
+  }
+  function gpuSkeleton(vendorName, vendorId, deviceId, name) {
+    return { name: name, vendorName: vendorName, vendorId: vendorId, deviceId: deviceId, chip: null, dedicatedMb: null, sharedMb: null, displayMb: null,
+      driverVersion: null, driverDate: null, driverModel: null, integrated: null, mode: null, monitorOutput: null };
+  }
+  var VENDOR_LABEL = { '8086': 'Intel', '10DE': 'NVIDIA', '1002': 'AMD', '1022': 'AMD' };
+  function vendorLabel(id) { return VENDOR_LABEL[String(id || '').replace(/^0x/i, '').toUpperCase()] || null; }
+
+  function detectProfileKind(text) {
+    if (typeof text !== 'string') return null;
+    if (PROFILE_MARKER.test(text)) return 'linux';
+    if (/^\s*Hardware:\s*$/m.test(text) && /Hardware Overview:/i.test(text)) return 'mac';
+    return null;
+  }
+
+  /** Linux: the output of the Couchbox profile command (see the Linux steps on the page). */
+  function parseLinuxProfile(text) {
+    text = text.replace(/^﻿/, '').replace(/\r\n?/g, '\n');
+    var lines = text.split('\n');
+    var p = newProfile();
+    p.source = 'linux';
+    var used = {}, section = '';
+    var osName = null, osVer = null, arch = null, hypervisor = false, mode = null;
+    var gpus = [];
+    lines.forEach(function (raw, i) {
+      var line = raw.trim();
+      var sec = /^==\s*(.+?)\s*==$/.exec(line);
+      if (sec) { section = sec[1].toLowerCase(); return; }
+      if (!line || PROFILE_MARKER.test(line)) return;
+      var kv = /^([A-Za-z][A-Za-z0-9 ()\/-]*?):\s*(.*)$/.exec(line);
+      var key = kv ? kv[1].trim() : '', val = kv ? kv[2].trim() : '';
+      if (/^architecture$/i.test(key) && !section) { arch = val; used[i] = true; return; }
+      if (/^name$/i.test(key) && !section) { osName = val.replace(/^"|"$/g, ''); used[i] = true; return; }
+      if (/^version$/i.test(key) && !section) { osVer = val.replace(/^"|"$/g, ''); used[i] = true; return; }
+      if (/^board$/i.test(key) && !section) {
+        if (/raspberry pi\s*5/i.test(val)) p.pi = 'pi5'; else if (/raspberry pi\s*4/i.test(val)) p.pi = 'pi4';
+        used[i] = true; return;
+      }
+      if (/^firmware$/i.test(key) && !section) { p.firmware = /^uefi/i.test(val) ? 'uefi' : /^bios|^legacy/i.test(val) ? 'legacy' : 'unknown'; used[i] = true; return; }
+      if (section === 'processor') {
+        if (/^model name$/i.test(key)) { var keepT = p.cpu.threads; p.cpu = parseCpu(val); if (keepT) p.cpu.threads = keepT; used[i] = true; }
+        else if (/^cpu\(s\)$/i.test(key) && /^\d+$/.test(val)) { p.cpu.threads = parseInt(val, 10); used[i] = true; }
+        else if (/^hypervisor vendor$/i.test(key)) { hypervisor = true; used[i] = true; }
+        return;
+      }
+      if (section === 'memory') {
+        var mm = /^Mem:\s+(\d+)/.exec(line);
+        if (mm) { p.ramMb = parseInt(mm[1], 10); used[i] = true; }
+        return;
+      }
+      if (section === 'graphics') {
+        // "PCI 0000:00:02.0: vendor=0x8086 device=0x7d51 class=0x030000"
+        var gm = /vendor=(0x[0-9a-f]{4})\s+device=(0x[0-9a-f]{4})/i.exec(line);
+        if (gm && gpus.length < MAX_GPUS) {
+          var vid = gm[1].toUpperCase().replace('0X', '0x'), did = gm[2].toUpperCase().replace('0X', '0x');
+          var vn = vendorLabel(vid);
+          gpus.push(gpuSkeleton(vn, vid, did, (vn || 'Unknown') + ' graphics (' + vid.replace(/^0x/, '') + ':' + did.replace(/^0x/, '') + ')'));
+          used[i] = true;
+        }
+        return;
+      }
+      if (section === 'display') {
+        var dm = /^(\d{3,5})x(\d{3,5})/.exec(line);
+        if (dm && !mode) { mode = { w: parseInt(dm[1], 10), h: parseInt(dm[2], 10), hz: null, bits: null }; used[i] = true; }
+      }
+    });
+    p.gpus = gpus;
+    if (mode && gpus.length) gpus[0].mode = mode;
+    p.os.name = osName ? (osName + (osVer && osName.indexOf(osVer) < 0 ? ' ' + osVer : '')) : (osVer || null);
+    p.arch = arch;
+    if (arch && /^(aarch64|arm)/i.test(arch)) p.cpu.arch = 'arm';
+    p.hypervisor = hypervisor;
+    if (!p.cpu.threads && !p.cpu.name && p.ramMb === null) {
+      return { ok: false, reason: 'no-hardware', message: 'This looks like a Couchbox profile file, but it has no processor or memory details. Please run the command again.' };
+    }
+    var dropped = 0;
+    for (var li = 0; li < lines.length; li++) if (lines[li].trim() && !/^==/.test(lines[li].trim()) && !used[li]) dropped++;
+    return { ok: true, profile: p, language: 'en', dropped: { lines: dropped } };
+  }
+
+  /** Mac: output of `system_profiler SPHardwareDataType SPDisplaysDataType`. English labels. */
+  function parseMacProfile(text) {
+    text = text.replace(/^﻿/, '').replace(/\r\n?/g, '\n');
+    var lines = text.split('\n');
+    var p = newProfile();
+    p.source = 'mac';
+    var used = {}, section = '', chip = null, procName = null, cores = null, gpus = [], inDisplays = false;
+    lines.forEach(function (raw, i) {
+      var line = raw.trim();
+      if (/^Hardware:$/i.test(line)) { section = 'hw'; return; }
+      if (/^Graphics\/Displays:$/i.test(line)) { section = 'gfx'; return; }
+      var kv = /^([A-Za-z][A-Za-z0-9 ()\/-]*?):\s*(.*)$/.exec(line);
+      if (!kv) return;
+      var key = kv[1].trim(), val = kv[2].trim();
+      if (section === 'hw') {
+        if (/^chip$/i.test(key)) { chip = val; used[i] = true; }
+        else if (/^processor name$/i.test(key)) { procName = val; used[i] = true; }
+        else if (/^total number of cores$/i.test(key)) { var c = /^(\d+)/.exec(val); if (c) cores = parseInt(c[1], 10); used[i] = true; }
+        else if (/^memory$/i.test(key)) { var mm = /^([\d.]+)\s*(GB|MB)/i.exec(val); if (mm) p.ramMb = Math.round(parseFloat(mm[1]) * (/gb/i.test(mm[2]) ? 1024 : 1)); used[i] = true; }
+        else if (/^model name$/i.test(key)) { p.systemModel = safe(val); used[i] = true; }
+        // Serial Number, Hardware UUID, Provisioning UDID and everything else are dropped.
+      } else if (section === 'gfx') {
+        if (/^chipset model$/i.test(key)) {
+          var vn = vendorFromText(val) || (/apple/i.test(val) ? 'Apple' : null);
+          gpus.push(gpuSkeleton(vn, null, null, safe(stripMarks(val))));
+          used[i] = true;
+        } else if (/^resolution$/i.test(key)) {
+          var rm = /(\d{3,5})\s*x\s*(\d{3,5})/.exec(val);
+          if (rm && gpus.length && !gpus[gpus.length - 1].mode) { gpus[gpus.length - 1].mode = { w: parseInt(rm[1], 10), h: parseInt(rm[2], 10), hz: null, bits: null }; used[i] = true; }
+        } else if (/^vram/i.test(key)) {
+          var vm = /^([\d.]+)\s*(GB|MB)/i.exec(val);
+          if (vm && gpus.length) { gpus[gpus.length - 1].dedicatedMb = Math.round(parseFloat(vm[1]) * (/gb/i.test(vm[2]) ? 1024 : 1)); used[i] = true; }
+        }
+      }
+    });
+    var apple = !!(chip && /apple/i.test(chip)) || (!procName && gpus.some(function (g) { return g.vendorName === 'Apple'; }));
+    if (chip && !apple) procName = procName || chip; // newer Intel-Mac wording can use "Chip:"
+    if (apple) { p.cpu.name = stripMarks(chip || 'Apple chip'); p.appleSilicon = true; }
+    else if (procName) { p.cpu = parseCpu(procName); }
+    if (cores && !p.cpu.threads) p.cpu.threads = cores; // cores, not threads; used only for the "weak PC" rule
+    p.gpus = gpus.slice(0, MAX_GPUS);
+    p.os.name = 'macOS';
+    if (!p.cpu.name && !p.ramMb) return { ok: false, reason: 'no-hardware', message: 'This looks like a Mac report, but it has no processor or memory details. Please run the command again.' };
+    var dropped = 0;
+    for (var li = 0; li < lines.length; li++) if (lines[li].trim() && !/^(Hardware|Graphics\/Displays):$/i.test(lines[li].trim()) && !used[li]) dropped++;
+    return { ok: true, profile: p, language: 'en', dropped: { lines: dropped } };
+  }
+
+  /** One entry point for any uploaded file: dxdiag, Linux profile, or Mac report. */
+  function parseProfileFile(text) {
+    var kind = detectProfileKind(text);
+    if (kind === 'linux') { var r = parseLinuxProfile(text); r.kind = 'linux'; return r; }
+    if (kind === 'mac') { var r2 = parseMacProfile(text); r2.kind = 'mac'; return r2; }
+    var r3 = parseDxdiag(text);
+    r3.kind = 'dxdiag';
+    return r3;
+  }
+
   return {
     MAX_BYTES: MAX_BYTES,
     ALLOWED_FIELDS: ALLOWED_FIELDS,
@@ -1022,6 +1178,10 @@
     checkAllowed: checkAllowed,
     decodeBytes: decodeBytes,
     parseDxdiag: parseDxdiag,
+    parseProfileFile: parseProfileFile,
+    parseLinuxProfile: parseLinuxProfile,
+    parseMacProfile: parseMacProfile,
+    detectProfileKind: detectProfileKind,
     parseRenderer: parseRenderer,
     guessFromBrowser: guessFromBrowser,
     describeProfile: describeProfile,
