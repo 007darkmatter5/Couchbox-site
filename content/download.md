@@ -10,8 +10,7 @@ nav: 4
 
 <p class="notice"><strong>Early software.</strong> Couchbox is early, pre-release software. It works, but expect rough edges. Installing erases the disk you pick, so use an empty USB stick or SD card. For "Install to this PC", pick an internal drive you don't need.</p>
 
-<p class="buttons"><a class="button" href="https://github.com/007darkmatter5/Couchbox/releases">Open the latest release on GitHub</a></p>
-<p>All releases so far are pre-releases. On that page, "latest" may show the newest pre-release. Take the one with the highest version number.</p>
+<!--releases:latest-->
 
 <h2>Which file?</h2>
 <p>Each release has these files. In the names, <code>&lt;version&gt;</code> stands for the version number.</p>

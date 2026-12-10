@@ -1,0 +1,1527 @@
+{
+ "format": "couchbox-updates/1",
+ "serial": 1796930240,
+ "generated": "2026-12-10T19:17:20Z",
+ "releases": [
+  {
+   "version": "0.6.32",
+   "tag": "v0.6.32",
+   "prerelease": true,
+   "channel": "prerelease",
+   "published": "2026-12-10T19:17:09Z",
+   "sums": {
+    "url": "https://github.com/007darkmatter5/Couchbox/releases/download/v0.6.32/SHA256SUMS.txt",
+    "sha256": "7eab8c8f67c2a7d97b111d4e49236de684fed18d48c89f908a57c72dc3480a82"
+   },
+   "targets": {
+    "pc": {
+     "name": "couchbox-0.6.32-pc-update.ext4.xz",
+     "url": "https://github.com/007darkmatter5/Couchbox/releases/download/v0.6.32/couchbox-0.6.32-pc-update.ext4.xz",
+     "size": 557857876,
+     "sha256": "22474375dcd967b232081a7e6ec2704bb716f941aed2fab04b9b72ccd029756e"
+    },
+    "pi4": {
+     "name": "couchbox-0.6.32-pi4-update.ext4.xz",
+     "url": "https://github.com/007darkmatter5/Couchbox/releases/download/v0.6.32/couchbox-0.6.32-pi4-update.ext4.xz",
+     "size": 503768136,
+     "sha256": "73f8cc75bbbccf6e46f2e8ec576ac3fbf25de0736a79c413810ae8cc69a182bd"
+    },
+    "pi5": {
+     "name": "couchbox-0.6.32-pi5-update.ext4.xz",
+     "url": "https://github.com/007darkmatter5/Couchbox/releases/download/v0.6.32/couchbox-0.6.32-pi5-update.ext4.xz",
+     "size": 503768136,
+     "sha256": "73f8cc75bbbccf6e46f2e8ec576ac3fbf25de0736a79c413810ae8cc69a182bd"
+    }
+   },
+   "notes": [
+    "The Controller map has new, more lifelike NES and SNES pad pictures; the button you pick lights up blue, and green while it waits for your press."
+   ]
+  },
+  {
+   "version": "0.6.31",
+   "tag": "v0.6.31",
+   "prerelease": true,
+   "channel": "prerelease",
+   "published": "2026-12-10T15:04:45Z",
+   "sums": {
+    "url": "https://github.com/007darkmatter5/Couchbox/releases/download/v0.6.31/SHA256SUMS.txt",
+    "sha256": "51bf5648ca8f927a3bc51e06c764e9957c23aa70f679bb274c0eccae46c17874"
+   },
+   "targets": {
+    "pc": {
+     "name": "couchbox-0.6.31-pc-update.ext4.xz",
+     "url": "https://github.com/007darkmatter5/Couchbox/releases/download/v0.6.31/couchbox-0.6.31-pc-update.ext4.xz",
+     "size": 558142180,
+     "sha256": "8a9130ac2bd71082cef65215b392a5eebf269956e6dbc42faa220edab750ba75"
+    },
+    "pi4": {
+     "name": "couchbox-0.6.31-pi4-update.ext4.xz",
+     "url": "https://github.com/007darkmatter5/Couchbox/releases/download/v0.6.31/couchbox-0.6.31-pi4-update.ext4.xz",
+     "size": 503530484,
+     "sha256": "82c75a677aa4972db684f15ad0a3361d785476d84ffe0585f08af713b0072b3e"
+    },
+    "pi5": {
+     "name": "couchbox-0.6.31-pi5-update.ext4.xz",
+     "url": "https://github.com/007darkmatter5/Couchbox/releases/download/v0.6.31/couchbox-0.6.31-pi5-update.ext4.xz",
+     "size": 503530484,
+     "sha256": "82c75a677aa4972db684f15ad0a3361d785476d84ffe0585f08af713b0072b3e"
+    }
+   },
+   "notes": [
+    "Retro Games has a Controls button next to the systems: pick NES or SNES, pick a button on the picture, then press the button on your controller you want for it.",
+    "Each system keeps its own map, with Reset to go back to the standard layout. Couchbox's own buttons and the leave-a-game buttons don't change."
+   ]
+  },
+  {
+   "version": "0.6.30",
+   "tag": "v0.6.30",
+   "prerelease": true,
+   "channel": "prerelease",
+   "published": "2026-12-10T13:37:44Z",
+   "sums": {
+    "url": "https://github.com/007darkmatter5/Couchbox/releases/download/v0.6.30/SHA256SUMS.txt",
+    "sha256": "6edafdb7752aff515512313014783604d8d59e0fda92132c71e9ec1e1d45de1a"
+   },
+   "targets": {
+    "pc": {
+     "name": "couchbox-0.6.30-pc-update.ext4.xz",
+     "url": "https://github.com/007darkmatter5/Couchbox/releases/download/v0.6.30/couchbox-0.6.30-pc-update.ext4.xz",
+     "size": 558211192,
+     "sha256": "437d537a48881f01ac947b8e4c11b4855441444336ca2879ecc465fb24b2c94a"
+    },
+    "pi4": {
+     "name": "couchbox-0.6.30-pi4-update.ext4.xz",
+     "url": "https://github.com/007darkmatter5/Couchbox/releases/download/v0.6.30/couchbox-0.6.30-pi4-update.ext4.xz",
+     "size": 503491484,
+     "sha256": "2ce0f090aa3a5b1e70beea07115adae211ee16424aa59a81aedf909d997819d2"
+    },
+    "pi5": {
+     "name": "couchbox-0.6.30-pi5-update.ext4.xz",
+     "url": "https://github.com/007darkmatter5/Couchbox/releases/download/v0.6.30/couchbox-0.6.30-pi5-update.ext4.xz",
+     "size": 503491484,
+     "sha256": "2ce0f090aa3a5b1e70beea07115adae211ee16424aa59a81aedf909d997819d2"
+    }
+   },
+   "notes": [
+    "ROMs folder and Games library moved from Settings into Retro Games. Both still ask for the PIN.",
+    "Esc on the PIN pad, and Back from either one, returns to Retro Games."
+   ]
+  },
+  {
+   "version": "0.6.29",
+   "tag": "v0.6.29",
+   "prerelease": true,
+   "channel": "prerelease",
+   "published": "2026-12-10T05:44:25Z",
+   "sums": {
+    "url": "https://github.com/007darkmatter5/Couchbox/releases/download/v0.6.29/SHA256SUMS.txt",
+    "sha256": "a46886c1832e7eb9291858e29cc717c090bf777eb0f41ef7ad9a063ac9fa50ff"
+   },
+   "targets": {
+    "pc": {
+     "name": "couchbox-0.6.29-pc-update.ext4.xz",
+     "url": "https://github.com/007darkmatter5/Couchbox/releases/download/v0.6.29/couchbox-0.6.29-pc-update.ext4.xz",
+     "size": 558210992,
+     "sha256": "6fc2c40ec3b076dfd5f29bbf8e89dc2dca249423362edacec9054524318f4666"
+    },
+    "pi4": {
+     "name": "couchbox-0.6.29-pi4-update.ext4.xz",
+     "url": "https://github.com/007darkmatter5/Couchbox/releases/download/v0.6.29/couchbox-0.6.29-pi4-update.ext4.xz",
+     "size": 503490476,
+     "sha256": "a0828929da7b5dff69c50f0a15a6c2736cbbc3a95a73acabab6c0dcdb8fd162f"
+    },
+    "pi5": {
+     "name": "couchbox-0.6.29-pi5-update.ext4.xz",
+     "url": "https://github.com/007darkmatter5/Couchbox/releases/download/v0.6.29/couchbox-0.6.29-pi5-update.ext4.xz",
+     "size": 503490476,
+     "sha256": "a0828929da7b5dff69c50f0a15a6c2736cbbc3a95a73acabab6c0dcdb8fd162f"
+    }
+   },
+   "notes": [
+    "Faster, smoother games and menus: Couchbox now draws with the graphics chip on Intel PCs, and goes back to the old way by itself if the picture ever fails.",
+    "Status has moved: it is now inside Settings (first tile), and Settings is the last tile on the Home screen."
+   ]
+  },
+  {
+   "version": "0.6.28",
+   "tag": "v0.6.28",
+   "prerelease": true,
+   "channel": "prerelease",
+   "published": "2026-12-10T02:50:16Z",
+   "sums": {
+    "url": "https://github.com/007darkmatter5/Couchbox/releases/download/v0.6.28/SHA256SUMS.txt",
+    "sha256": "f64649f8f5649bca5fc2bcef103154f78b77a098a8744fc793e11ac9cf1f8e8e"
+   },
+   "targets": {
+    "pc": {
+     "name": "couchbox-0.6.28-pc-update.ext4.xz",
+     "url": "https://github.com/007darkmatter5/Couchbox/releases/download/v0.6.28/couchbox-0.6.28-pc-update.ext4.xz",
+     "size": 558153736,
+     "sha256": "b3a66478b19ebc6672dfac01159b7257a52d40871b1aa75ac83248ecf3016ca3"
+    },
+    "pi4": {
+     "name": "couchbox-0.6.28-pi4-update.ext4.xz",
+     "url": "https://github.com/007darkmatter5/Couchbox/releases/download/v0.6.28/couchbox-0.6.28-pi4-update.ext4.xz",
+     "size": 503468604,
+     "sha256": "9bbf1ded964fcdde7c94df4e4e996ce53bd4dfe1ae66d3b85c11ff89174b78a2"
+    },
+    "pi5": {
+     "name": "couchbox-0.6.28-pi5-update.ext4.xz",
+     "url": "https://github.com/007darkmatter5/Couchbox/releases/download/v0.6.28/couchbox-0.6.28-pi5-update.ext4.xz",
+     "size": 503468604,
+     "sha256": "9bbf1ded964fcdde7c94df4e4e996ce53bd4dfe1ae66d3b85c11ff89174b78a2"
+    }
+   },
+   "notes": [
+    "New: Games library in Settings, and on the Settings web page, to tidy up your game files for Retro Games.",
+    "\"Tidy up my library\" files your games in three styles: Couchbox style, RetroArch / ES-DE style, or Plain names.",
+    "You always see a preview first, and you say yes before anything moves. Nothing is deleted, and every tidy-up can be undone.",
+    "Saves and box art move together with their game, so nothing gets lost when a game is renamed.",
+    "A .7z game is converted to .zip, and your original .7z is kept in Needs attention.",
+    "Needs attention lists files Couchbox is unsure about, with the reason, and lets you Identify a game, Confirm it, or Put it back.",
+    "Arcade zips go into the arcade folder with their names kept. Zips missing their parent, and files Couchbox can't play, wait in Needs attention.",
+    "New Import folder: drop new games in Import, see a preview, and file them with one OK.",
+    "The Diagnostic mode banner now shows on Home, even over a background picture.",
+    "Fixed: game sound was silent on some TVs and games ran slow. With Diagnostic mode on, game sound and video setup is now logged."
+   ]
+  },
+  {
+   "version": "0.6.27",
+   "tag": "v0.6.27",
+   "prerelease": true,
+   "channel": "prerelease",
+   "published": "2026-12-09T23:18:18Z",
+   "sums": {
+    "url": "https://github.com/007darkmatter5/Couchbox/releases/download/v0.6.27/SHA256SUMS.txt",
+    "sha256": "fe17f7302fd61976f725031048e7ba432ba19984df700641f155c21a86d5abaa"
+   },
+   "targets": {
+    "pc": {
+     "name": "couchbox-0.6.27-pc-update.ext4.xz",
+     "url": "https://github.com/007darkmatter5/Couchbox/releases/download/v0.6.27/couchbox-0.6.27-pc-update.ext4.xz",
+     "size": 557935472,
+     "sha256": "b911c8c13f5883f0bfeab8d691e9930e41538fc37b7e42273985a09face7699b"
+    },
+    "pi4": {
+     "name": "couchbox-0.6.27-pi4-update.ext4.xz",
+     "url": "https://github.com/007darkmatter5/Couchbox/releases/download/v0.6.27/couchbox-0.6.27-pi4-update.ext4.xz",
+     "size": 503001696,
+     "sha256": "61f56d32ba20b711ba6463243dec07420595d5e852873fe27d573dc4aba87be3"
+    },
+    "pi5": {
+     "name": "couchbox-0.6.27-pi5-update.ext4.xz",
+     "url": "https://github.com/007darkmatter5/Couchbox/releases/download/v0.6.27/couchbox-0.6.27-pi5-update.ext4.xz",
+     "size": 503001696,
+     "sha256": "61f56d32ba20b711ba6463243dec07420595d5e852873fe27d573dc4aba87be3"
+    }
+   },
+   "notes": [
+    "New: rotating backgrounds. Turn it on in Settings, Background, and Couchbox changes the Home picture by itself every so often.",
+    "Pick where the pictures come from: NASA space pictures and Wikimedia Commons work right away, and Unsplash and Pexels work once you add a free key on the web page.",
+    "You can also use your own pictures: one folder per theme in a network folder.",
+    "Pick themes like Space, Nature, Cities, Mountains or Ocean, or type your own word.",
+    "Choose how often it changes: every 15 minutes, every hour, every 6 hours, once a day, or each time Couchbox starts.",
+    "A small credit in the corner shows who took the picture.",
+    "Couchbox keeps a small stash of pictures, so it keeps changing even when the internet is down.",
+    "Rotating backgrounds is off until you turn it on."
+   ]
+  },
+  {
+   "version": "0.6.26",
+   "tag": "v0.6.26",
+   "prerelease": true,
+   "channel": "prerelease",
+   "published": "2026-12-09T21:03:19Z",
+   "sums": {
+    "url": "https://github.com/007darkmatter5/Couchbox/releases/download/v0.6.26/SHA256SUMS.txt",
+    "sha256": "02741ea29a1396066e65c8638ce7579a9d352573b07ea24a95a5d94a0c2be32b"
+   },
+   "targets": {
+    "pc": {
+     "name": "couchbox-0.6.26-pc-update.ext4.xz",
+     "url": "https://github.com/007darkmatter5/Couchbox/releases/download/v0.6.26/couchbox-0.6.26-pc-update.ext4.xz",
+     "size": 557715672,
+     "sha256": "0e8b8b9fba3a7c399ea5f711094f6fc4326ae3e4cc1aa938a6849f3866683728"
+    },
+    "pi4": {
+     "name": "couchbox-0.6.26-pi4-update.ext4.xz",
+     "url": "https://github.com/007darkmatter5/Couchbox/releases/download/v0.6.26/couchbox-0.6.26-pi4-update.ext4.xz",
+     "size": 502962032,
+     "sha256": "d6ba38b4d3e59b86dd50173189a95fd42de3f84456e69dceb83de30766991fcf"
+    },
+    "pi5": {
+     "name": "couchbox-0.6.26-pi5-update.ext4.xz",
+     "url": "https://github.com/007darkmatter5/Couchbox/releases/download/v0.6.26/couchbox-0.6.26-pi5-update.ext4.xz",
+     "size": 502962032,
+     "sha256": "d6ba38b4d3e59b86dd50173189a95fd42de3f84456e69dceb83de30766991fcf"
+    }
+   },
+   "notes": [
+    "Settings is now a grid of tiles with pictures instead of a long list. When there are more tiles than fit, they go on a second page: \"Page 1 of 2\" shows where you are.",
+    "On the TV, move past the last tile on the right to turn the page (or left to go back), or press LB / RB on a controller or Page Up / Page Down on a keyboard. Back from any setting returns to the same\u2026",
+    "The settings web page opens on the same kind of tile grid, with Previous and Next for the second page, and every page has a Back to Settings link.",
+    "Nothing else changed: every setting works just like before."
+   ]
+  },
+  {
+   "version": "0.6.25",
+   "tag": "v0.6.25",
+   "prerelease": true,
+   "channel": "prerelease",
+   "published": "2026-12-09T18:37:39Z",
+   "sums": {
+    "url": "https://github.com/007darkmatter5/Couchbox/releases/download/v0.6.25/SHA256SUMS.txt",
+    "sha256": "b074ee4ea5a6d363168f442cb77ec6f872d5e64bb135268e584cb65111c0a1e8"
+   },
+   "targets": {
+    "pc": {
+     "name": "couchbox-0.6.25-pc-update.ext4.xz",
+     "url": "https://github.com/007darkmatter5/Couchbox/releases/download/v0.6.25/couchbox-0.6.25-pc-update.ext4.xz",
+     "size": 557579512,
+     "sha256": "ea18a88afeb4839de598e6e58fd4c24285b56331a8a2d879630a7d573a6f4732"
+    },
+    "pi4": {
+     "name": "couchbox-0.6.25-pi4-update.ext4.xz",
+     "url": "https://github.com/007darkmatter5/Couchbox/releases/download/v0.6.25/couchbox-0.6.25-pi4-update.ext4.xz",
+     "size": 502972848,
+     "sha256": "3624e2e85fad05b394b90e7ed174ff9f208b559d52a4de5dbdaee5b5c3daab11"
+    },
+    "pi5": {
+     "name": "couchbox-0.6.25-pi5-update.ext4.xz",
+     "url": "https://github.com/007darkmatter5/Couchbox/releases/download/v0.6.25/couchbox-0.6.25-pi5-update.ext4.xz",
+     "size": 502972848,
+     "sha256": "3624e2e85fad05b394b90e7ed174ff9f208b559d52a4de5dbdaee5b5c3daab11"
+    }
+   },
+   "notes": [
+    "Games is now called Retro Games, so there is room for a PC games app later.",
+    "Retro Games has a list view: press View in the top bar to switch between tiles and a list. The list shows the box art of the highlighted game on the right, and Couchbox remembers your choice.",
+    "The controller and mouse button settings now explain what each choice does.",
+    "The settings web page has a new Controllers page: see what each button does and change your buttons and the Leave a game combo from your computer.",
+    "The update screen is tidier: the blue status bar fills up as the update downloads."
+   ]
+  },
+  {
+   "version": "0.6.24",
+   "tag": "v0.6.24",
+   "prerelease": true,
+   "channel": "prerelease",
+   "published": "2026-12-09T13:45:43Z",
+   "sums": {
+    "url": "https://github.com/007darkmatter5/Couchbox/releases/download/v0.6.24/SHA256SUMS.txt",
+    "sha256": "d28f58aad063c0a35b9aaf9b7fcd605df0218b20d73ae6c8cb78e8b8d7fbed46"
+   },
+   "targets": {
+    "pc": {
+     "name": "couchbox-0.6.24-pc-update.ext4.xz",
+     "url": "https://github.com/007darkmatter5/Couchbox/releases/download/v0.6.24/couchbox-0.6.24-pc-update.ext4.xz",
+     "size": 557571008,
+     "sha256": "ea05526619374776a7a9afd00771b7a7290cd545e818aec3cd4950c0058b85a5"
+    },
+    "pi4": {
+     "name": "couchbox-0.6.24-pi4-update.ext4.xz",
+     "url": "https://github.com/007darkmatter5/Couchbox/releases/download/v0.6.24/couchbox-0.6.24-pi4-update.ext4.xz",
+     "size": 502981484,
+     "sha256": "0791be2d6f75ef39d325465bb703c6bc57a27a89d27a95a8901eaa9bd6e0f456"
+    },
+    "pi5": {
+     "name": "couchbox-0.6.24-pi5-update.ext4.xz",
+     "url": "https://github.com/007darkmatter5/Couchbox/releases/download/v0.6.24/couchbox-0.6.24-pi5-update.ext4.xz",
+     "size": 502981484,
+     "sha256": "0791be2d6f75ef39d325465bb703c6bc57a27a89d27a95a8901eaa9bd6e0f456"
+    }
+   },
+   "notes": [
+    "Games have sound again: the sound now goes to the same TV speaker or HDMI output as the rest of Couchbox.",
+    "New Settings > Games > Test game sound plays a short chime the same way games play sound, so you know games will be heard.",
+    "Leave a game on any controller: hold Start + Select together for 2 seconds. Change it to LB + RB or your own two buttons in Settings > Games. The Xbox button, Home, Back and Esc still work."
+   ]
+  },
+  {
+   "version": "0.6.23",
+   "tag": "v0.6.23",
+   "prerelease": true,
+   "channel": "prerelease",
+   "published": "2026-12-09T03:52:49Z",
+   "sums": {
+    "url": "https://github.com/007darkmatter5/Couchbox/releases/download/v0.6.23/SHA256SUMS.txt",
+    "sha256": "1e0ac65d21e4c47b2893db740e6fbfec3d99cc9d29a311034870bd35d291fe90"
+   },
+   "targets": {
+    "pc": {
+     "name": "couchbox-0.6.23-pc-update.ext4.xz",
+     "url": "https://github.com/007darkmatter5/Couchbox/releases/download/v0.6.23/couchbox-0.6.23-pc-update.ext4.xz",
+     "size": 557531464,
+     "sha256": "490d5891c8e3650463283862dd2345f5990bedbb3ae0e9914b94db54ecc72ca3"
+    },
+    "pi4": {
+     "name": "couchbox-0.6.23-pi4-update.ext4.xz",
+     "url": "https://github.com/007darkmatter5/Couchbox/releases/download/v0.6.23/couchbox-0.6.23-pi4-update.ext4.xz",
+     "size": 502956076,
+     "sha256": "ed952c35d85255a39f7ef97be8f6a8022ca22ef094cecdb3c2ba82df1385cfeb"
+    },
+    "pi5": {
+     "name": "couchbox-0.6.23-pi5-update.ext4.xz",
+     "url": "https://github.com/007darkmatter5/Couchbox/releases/download/v0.6.23/couchbox-0.6.23-pi5-update.ext4.xz",
+     "size": 502956076,
+     "sha256": "ed952c35d85255a39f7ef97be8f6a8022ca22ef094cecdb3c2ba82df1385cfeb"
+    }
+   },
+   "notes": [
+    "See what's new before you update: Settings > Updates and the web page now list what each new version changes.",
+    "Game tiles in Games look tidier: the title is centered under the picture, the system name sits at the bottom of every tile, and the green label on games without a picture is gone."
+   ]
+  },
+  {
+   "version": "0.6.22",
+   "tag": "v0.6.22",
+   "prerelease": true,
+   "channel": "prerelease",
+   "published": "2026-12-09T02:09:26Z",
+   "sums": {
+    "url": "https://github.com/007darkmatter5/Couchbox/releases/download/v0.6.22/SHA256SUMS.txt",
+    "sha256": "2f3f299710911878855b65a23b6510f5533409792076579af79a2d713641d3f4"
+   },
+   "targets": {
+    "pc": {
+     "name": "couchbox-0.6.22-pc-update.ext4.xz",
+     "url": "https://github.com/007darkmatter5/Couchbox/releases/download/v0.6.22/couchbox-0.6.22-pc-update.ext4.xz",
+     "size": 557517648,
+     "sha256": "8af8956dafa147dc0392ba3997e15a81872e6287b3b352df922ecb1f8f6bd250"
+    },
+    "pi4": {
+     "name": "couchbox-0.6.22-pi4-update.ext4.xz",
+     "url": "https://github.com/007darkmatter5/Couchbox/releases/download/v0.6.22/couchbox-0.6.22-pi4-update.ext4.xz",
+     "size": 502936348,
+     "sha256": "fe3b4849387b1c7c4825d48950288b5bd4d04e834e78d01ea8ac05ce0a1d8e64"
+    },
+    "pi5": {
+     "name": "couchbox-0.6.22-pi5-update.ext4.xz",
+     "url": "https://github.com/007darkmatter5/Couchbox/releases/download/v0.6.22/couchbox-0.6.22-pi5-update.ext4.xz",
+     "size": 502936348,
+     "sha256": "fe3b4849387b1c7c4825d48950288b5bd4d04e834e78d01ea8ac05ce0a1d8e64"
+    }
+   },
+   "notes": [
+    "Games zipped as .zip or .7z now show up in Games and play without unpacking them.",
+    "Games now reads only your ROMs folder inside the Games share. Couchbox picks it for you when there is just one, or you can choose or create it in Settings."
+   ]
+  },
+  {
+   "version": "0.6.21",
+   "tag": "v0.6.21",
+   "prerelease": true,
+   "channel": "prerelease",
+   "published": "2026-12-08T20:08:10Z",
+   "sums": {
+    "url": "https://github.com/007darkmatter5/Couchbox/releases/download/v0.6.21/SHA256SUMS.txt",
+    "sha256": "f7d981f3a58344729f7132c37bc234b8d5669bffbd9cfe3ada5bf2e6b6d7b921"
+   },
+   "targets": {
+    "pc": {
+     "name": "couchbox-0.6.21-pc-update.ext4.xz",
+     "url": "https://github.com/007darkmatter5/Couchbox/releases/download/v0.6.21/couchbox-0.6.21-pc-update.ext4.xz",
+     "size": 556492744,
+     "sha256": "a4f200a82ebd6e9ba94866481fe162e5cedb6682fcdbc1bc973aad2595510dfc"
+    },
+    "pi4": {
+     "name": "couchbox-0.6.21-pi4-update.ext4.xz",
+     "url": "https://github.com/007darkmatter5/Couchbox/releases/download/v0.6.21/couchbox-0.6.21-pi4-update.ext4.xz",
+     "size": 501282208,
+     "sha256": "189a6fb91b06d017f457dcd5c1b1590868fc66f5407be12ac6fd86a79d7d79ce"
+    },
+    "pi5": {
+     "name": "couchbox-0.6.21-pi5-update.ext4.xz",
+     "url": "https://github.com/007darkmatter5/Couchbox/releases/download/v0.6.21/couchbox-0.6.21-pi5-update.ext4.xz",
+     "size": 501282208,
+     "sha256": "189a6fb91b06d017f457dcd5c1b1590868fc66f5407be12ac6fd86a79d7d79ce"
+    }
+   }
+  },
+  {
+   "version": "0.6.20",
+   "tag": "v0.6.20",
+   "prerelease": true,
+   "channel": "prerelease",
+   "published": "2026-12-08T17:26:07Z",
+   "sums": {
+    "url": "https://github.com/007darkmatter5/Couchbox/releases/download/v0.6.20/SHA256SUMS.txt",
+    "sha256": "b45b9c65062ec315443294a0baadae21e45880e36af94eda2e2369a7c47c649e"
+   },
+   "targets": {
+    "pc": {
+     "name": "couchbox-0.6.20-pc-update.ext4.xz",
+     "url": "https://github.com/007darkmatter5/Couchbox/releases/download/v0.6.20/couchbox-0.6.20-pc-update.ext4.xz",
+     "size": 556558000,
+     "sha256": "05d1a3356279ae4ae0757e6f9bf3245216e5808b03d4d37c430ac715f2772799"
+    },
+    "pi4": {
+     "name": "couchbox-0.6.20-pi4-update.ext4.xz",
+     "url": "https://github.com/007darkmatter5/Couchbox/releases/download/v0.6.20/couchbox-0.6.20-pi4-update.ext4.xz",
+     "size": 501144168,
+     "sha256": "3e3b797bf215401d5eac714b1c7bf3d623982768d558eba55425be1b30c5597d"
+    },
+    "pi5": {
+     "name": "couchbox-0.6.20-pi5-update.ext4.xz",
+     "url": "https://github.com/007darkmatter5/Couchbox/releases/download/v0.6.20/couchbox-0.6.20-pi5-update.ext4.xz",
+     "size": 501144168,
+     "sha256": "3e3b797bf215401d5eac714b1c7bf3d623982768d558eba55425be1b30c5597d"
+    }
+   }
+  },
+  {
+   "version": "0.6.19",
+   "tag": "v0.6.19",
+   "prerelease": true,
+   "channel": "prerelease",
+   "published": "2026-12-08T03:52:28Z",
+   "sums": {
+    "url": "https://github.com/007darkmatter5/Couchbox/releases/download/v0.6.19/SHA256SUMS.txt",
+    "sha256": "daa2e44a19be396ad199e15ad6945337622d0109d99d9eb739ed01653eaa1fdc"
+   },
+   "targets": {
+    "pc": {
+     "name": "couchbox-0.6.19-pc-update.ext4.xz",
+     "url": "https://github.com/007darkmatter5/Couchbox/releases/download/v0.6.19/couchbox-0.6.19-pc-update.ext4.xz",
+     "size": 556768172,
+     "sha256": "193bb9ff2821a90029efe9d7ea0896c714dbb4a6f54ed4083e3a3223749361dc"
+    },
+    "pi4": {
+     "name": "couchbox-0.6.19-pi4-update.ext4.xz",
+     "url": "https://github.com/007darkmatter5/Couchbox/releases/download/v0.6.19/couchbox-0.6.19-pi4-update.ext4.xz",
+     "size": 500971216,
+     "sha256": "3ab25575f01047f9639dbf520af5d4beb056d9c4b65e81f8bc50c8f8ec46babd"
+    },
+    "pi5": {
+     "name": "couchbox-0.6.19-pi5-update.ext4.xz",
+     "url": "https://github.com/007darkmatter5/Couchbox/releases/download/v0.6.19/couchbox-0.6.19-pi5-update.ext4.xz",
+     "size": 500971216,
+     "sha256": "3ab25575f01047f9639dbf520af5d4beb056d9c4b65e81f8bc50c8f8ec46babd"
+    }
+   }
+  },
+  {
+   "version": "0.6.18",
+   "tag": "v0.6.18",
+   "prerelease": true,
+   "channel": "prerelease",
+   "published": "2026-12-08T01:34:15Z",
+   "sums": {
+    "url": "https://github.com/007darkmatter5/Couchbox/releases/download/v0.6.18/SHA256SUMS.txt",
+    "sha256": "3a72c6f572dc5a4f01a7f8d3fb132b31bea24c6d77213a3576915d2f62b4fa26"
+   },
+   "targets": {
+    "pc": {
+     "name": "couchbox-0.6.18-pc-update.ext4.xz",
+     "url": "https://github.com/007darkmatter5/Couchbox/releases/download/v0.6.18/couchbox-0.6.18-pc-update.ext4.xz",
+     "size": 556780688,
+     "sha256": "4662bfce10af15e9deb4e5ad1baf243c63386887680f705bf0a9f7deb82b9243"
+    },
+    "pi4": {
+     "name": "couchbox-0.6.18-pi4-update.ext4.xz",
+     "url": "https://github.com/007darkmatter5/Couchbox/releases/download/v0.6.18/couchbox-0.6.18-pi4-update.ext4.xz",
+     "size": 500939140,
+     "sha256": "4941f6901d7c120084cf600e315ddb190a68ed80158d75a8a13b209bed94ee4e"
+    },
+    "pi5": {
+     "name": "couchbox-0.6.18-pi5-update.ext4.xz",
+     "url": "https://github.com/007darkmatter5/Couchbox/releases/download/v0.6.18/couchbox-0.6.18-pi5-update.ext4.xz",
+     "size": 500939140,
+     "sha256": "4941f6901d7c120084cf600e315ddb190a68ed80158d75a8a13b209bed94ee4e"
+    }
+   }
+  },
+  {
+   "version": "0.6.17",
+   "tag": "v0.6.17",
+   "prerelease": true,
+   "channel": "prerelease",
+   "published": "2026-12-07T19:52:47Z",
+   "sums": {
+    "url": "https://github.com/007darkmatter5/Couchbox/releases/download/v0.6.17/SHA256SUMS.txt",
+    "sha256": "76e4fc116e5fc5699ea5177862325755e2c93855880db638668e4859a6fd863c"
+   },
+   "targets": {
+    "pc": {
+     "name": "couchbox-0.6.17-pc-update.ext4.xz",
+     "url": "https://github.com/007darkmatter5/Couchbox/releases/download/v0.6.17/couchbox-0.6.17-pc-update.ext4.xz",
+     "size": 554984184,
+     "sha256": "36ff654073719c1e490651fe7746f34e7fd1c2eb14584338005aacd918ef65c6"
+    },
+    "pi4": {
+     "name": "couchbox-0.6.17-pi4-update.ext4.xz",
+     "url": "https://github.com/007darkmatter5/Couchbox/releases/download/v0.6.17/couchbox-0.6.17-pi4-update.ext4.xz",
+     "size": 499946032,
+     "sha256": "0d29014bcccbaa83e0eafcb3c06973ace10f490fb8d4d379c45ff0514bd1f70e"
+    },
+    "pi5": {
+     "name": "couchbox-0.6.17-pi5-update.ext4.xz",
+     "url": "https://github.com/007darkmatter5/Couchbox/releases/download/v0.6.17/couchbox-0.6.17-pi5-update.ext4.xz",
+     "size": 499946032,
+     "sha256": "0d29014bcccbaa83e0eafcb3c06973ace10f490fb8d4d379c45ff0514bd1f70e"
+    }
+   }
+  },
+  {
+   "version": "0.6.16",
+   "tag": "v0.6.16",
+   "prerelease": true,
+   "channel": "prerelease",
+   "published": "2026-12-07T18:21:09Z",
+   "sums": {
+    "url": "https://github.com/007darkmatter5/Couchbox/releases/download/v0.6.16/SHA256SUMS.txt",
+    "sha256": "7cffcfec8ca4fff125a8c5a0debf6cdae6664628f13f1a55fc8493e8fe61a79e"
+   },
+   "targets": {
+    "pc": {
+     "name": "couchbox-0.6.16-pc-update.ext4.xz",
+     "url": "https://github.com/007darkmatter5/Couchbox/releases/download/v0.6.16/couchbox-0.6.16-pc-update.ext4.xz",
+     "size": 552355832,
+     "sha256": "3a091f753b8089409637810bdd2e25683a6cc416a463ca11d8cba849fad3f753"
+    },
+    "pi4": {
+     "name": "couchbox-0.6.16-pi4-update.ext4.xz",
+     "url": "https://github.com/007darkmatter5/Couchbox/releases/download/v0.6.16/couchbox-0.6.16-pi4-update.ext4.xz",
+     "size": 498620172,
+     "sha256": "c3eb675ae8e0141db63d516b03af7512774c97155bf2a5f2555aac736a7c6e75"
+    },
+    "pi5": {
+     "name": "couchbox-0.6.16-pi5-update.ext4.xz",
+     "url": "https://github.com/007darkmatter5/Couchbox/releases/download/v0.6.16/couchbox-0.6.16-pi5-update.ext4.xz",
+     "size": 498620172,
+     "sha256": "c3eb675ae8e0141db63d516b03af7512774c97155bf2a5f2555aac736a7c6e75"
+    }
+   }
+  },
+  {
+   "version": "0.6.15",
+   "tag": "v0.6.15",
+   "prerelease": true,
+   "channel": "prerelease",
+   "published": "2026-12-07T16:26:06Z",
+   "sums": {
+    "url": "https://github.com/007darkmatter5/Couchbox/releases/download/v0.6.15/SHA256SUMS.txt",
+    "sha256": "f583dac0793374cc862217d3d8beb0305d8e97f286a9014fe27c779fa54c15f1"
+   },
+   "targets": {
+    "pc": {
+     "name": "couchbox-0.6.15-pc-update.ext4.xz",
+     "url": "https://github.com/007darkmatter5/Couchbox/releases/download/v0.6.15/couchbox-0.6.15-pc-update.ext4.xz",
+     "size": 549495424,
+     "sha256": "8f71fafd202a0b3e188004799c6f76a9625c4434f2ae3ac577aa96b550288a19"
+    },
+    "pi4": {
+     "name": "couchbox-0.6.15-pi4-update.ext4.xz",
+     "url": "https://github.com/007darkmatter5/Couchbox/releases/download/v0.6.15/couchbox-0.6.15-pi4-update.ext4.xz",
+     "size": 495511740,
+     "sha256": "d234e864e025713a28ea79b7ce8663b18c1cfe26350d8e222ad49148579f7222"
+    },
+    "pi5": {
+     "name": "couchbox-0.6.15-pi5-update.ext4.xz",
+     "url": "https://github.com/007darkmatter5/Couchbox/releases/download/v0.6.15/couchbox-0.6.15-pi5-update.ext4.xz",
+     "size": 495511740,
+     "sha256": "d234e864e025713a28ea79b7ce8663b18c1cfe26350d8e222ad49148579f7222"
+    }
+   }
+  },
+  {
+   "version": "0.6.14",
+   "tag": "v0.6.14",
+   "prerelease": true,
+   "channel": "prerelease",
+   "published": "2026-12-07T14:22:33Z",
+   "sums": {
+    "url": "https://github.com/007darkmatter5/Couchbox/releases/download/v0.6.14/SHA256SUMS.txt",
+    "sha256": "0613a5aad09ed7a1fd4fb781bc76a291681f8d7832a8c4709481b0e40b059be7"
+   },
+   "targets": {
+    "pc": {
+     "name": "couchbox-0.6.14-pc-update.ext4.xz",
+     "url": "https://github.com/007darkmatter5/Couchbox/releases/download/v0.6.14/couchbox-0.6.14-pc-update.ext4.xz",
+     "size": 541752400,
+     "sha256": "0925922f768acbf2b1d15043b27936a14338f6ec93e889b84229037513b143fe"
+    },
+    "pi4": {
+     "name": "couchbox-0.6.14-pi4-update.ext4.xz",
+     "url": "https://github.com/007darkmatter5/Couchbox/releases/download/v0.6.14/couchbox-0.6.14-pi4-update.ext4.xz",
+     "size": 495517792,
+     "sha256": "cb47f509a6c2b90a038fddd416e5e8f431e06b8204049480a4f5fad88404324b"
+    },
+    "pi5": {
+     "name": "couchbox-0.6.14-pi5-update.ext4.xz",
+     "url": "https://github.com/007darkmatter5/Couchbox/releases/download/v0.6.14/couchbox-0.6.14-pi5-update.ext4.xz",
+     "size": 495517792,
+     "sha256": "cb47f509a6c2b90a038fddd416e5e8f431e06b8204049480a4f5fad88404324b"
+    }
+   }
+  },
+  {
+   "version": "0.6.13",
+   "tag": "v0.6.13",
+   "prerelease": true,
+   "channel": "prerelease",
+   "published": "2026-12-07T06:02:53Z",
+   "sums": {
+    "url": "https://github.com/007darkmatter5/Couchbox/releases/download/v0.6.13/SHA256SUMS.txt",
+    "sha256": "083a7842ec425d98a274c29b319c896ab5309c759e65396297551e1457008813"
+   },
+   "targets": {
+    "pc": {
+     "name": "couchbox-0.6.13-pc-update.ext4.xz",
+     "url": "https://github.com/007darkmatter5/Couchbox/releases/download/v0.6.13/couchbox-0.6.13-pc-update.ext4.xz",
+     "size": 541513488,
+     "sha256": "0f0e786ad74808215d69b83b0bc2f573eb4b409cf0dd1962cefd7b047ef32dfd"
+    },
+    "pi4": {
+     "name": "couchbox-0.6.13-pi4-update.ext4.xz",
+     "url": "https://github.com/007darkmatter5/Couchbox/releases/download/v0.6.13/couchbox-0.6.13-pi4-update.ext4.xz",
+     "size": 495257888,
+     "sha256": "5856e1aca04dffad693690b2e485904e9ea7852f1f406cafe200bd433a65c78d"
+    },
+    "pi5": {
+     "name": "couchbox-0.6.13-pi5-update.ext4.xz",
+     "url": "https://github.com/007darkmatter5/Couchbox/releases/download/v0.6.13/couchbox-0.6.13-pi5-update.ext4.xz",
+     "size": 495257888,
+     "sha256": "5856e1aca04dffad693690b2e485904e9ea7852f1f406cafe200bd433a65c78d"
+    }
+   }
+  },
+  {
+   "version": "0.6.12",
+   "tag": "v0.6.12",
+   "prerelease": true,
+   "channel": "prerelease",
+   "published": "2026-12-07T04:26:30Z",
+   "sums": {
+    "url": "https://github.com/007darkmatter5/Couchbox/releases/download/v0.6.12/SHA256SUMS.txt",
+    "sha256": "d12b36d0acaf6a3b43050df1d8e9436e8112e8f443b754a697f06057d5d32047"
+   },
+   "targets": {
+    "pc": {
+     "name": "couchbox-0.6.12-pc-update.ext4.xz",
+     "url": "https://github.com/007darkmatter5/Couchbox/releases/download/v0.6.12/couchbox-0.6.12-pc-update.ext4.xz",
+     "size": 541444832,
+     "sha256": "298e67e7f0e6c87e87daff73008bfc41e2144c021cfcecf37aa03efa99eb238b"
+    },
+    "pi4": {
+     "name": "couchbox-0.6.12-pi4-update.ext4.xz",
+     "url": "https://github.com/007darkmatter5/Couchbox/releases/download/v0.6.12/couchbox-0.6.12-pi4-update.ext4.xz",
+     "size": 495233976,
+     "sha256": "392db044c520a024efc460fc8934c7c24001b49a2a03ee4fd5ad9728db29e92b"
+    },
+    "pi5": {
+     "name": "couchbox-0.6.12-pi5-update.ext4.xz",
+     "url": "https://github.com/007darkmatter5/Couchbox/releases/download/v0.6.12/couchbox-0.6.12-pi5-update.ext4.xz",
+     "size": 495233976,
+     "sha256": "392db044c520a024efc460fc8934c7c24001b49a2a03ee4fd5ad9728db29e92b"
+    }
+   }
+  },
+  {
+   "version": "0.6.11",
+   "tag": "v0.6.11",
+   "prerelease": true,
+   "channel": "prerelease",
+   "published": "2026-12-07T02:44:58Z",
+   "sums": {
+    "url": "https://github.com/007darkmatter5/Couchbox/releases/download/v0.6.11/SHA256SUMS.txt",
+    "sha256": "7443db8c075fd6ba6ee52b921b3f0649fcf474ff12e8855d2cc67c8646f3bb03"
+   },
+   "targets": {
+    "pc": {
+     "name": "couchbox-0.6.11-pc-update.ext4.xz",
+     "url": "https://github.com/007darkmatter5/Couchbox/releases/download/v0.6.11/couchbox-0.6.11-pc-update.ext4.xz",
+     "size": 541605728,
+     "sha256": "44b0e720a0500016a48d93e821987db6e9189b3f303b17fecdc8ae3beb2f5f90"
+    },
+    "pi4": {
+     "name": "couchbox-0.6.11-pi4-update.ext4.xz",
+     "url": "https://github.com/007darkmatter5/Couchbox/releases/download/v0.6.11/couchbox-0.6.11-pi4-update.ext4.xz",
+     "size": 495268908,
+     "sha256": "d53d651e4c72e109b95e428bc286ed8f90e42eb6848286e9b5e4eaeb4ebe9e9d"
+    },
+    "pi5": {
+     "name": "couchbox-0.6.11-pi5-update.ext4.xz",
+     "url": "https://github.com/007darkmatter5/Couchbox/releases/download/v0.6.11/couchbox-0.6.11-pi5-update.ext4.xz",
+     "size": 495268908,
+     "sha256": "d53d651e4c72e109b95e428bc286ed8f90e42eb6848286e9b5e4eaeb4ebe9e9d"
+    }
+   }
+  },
+  {
+   "version": "0.6.10",
+   "tag": "v0.6.10",
+   "prerelease": true,
+   "channel": "prerelease",
+   "published": "2026-12-07T00:39:08Z",
+   "sums": {
+    "url": "https://github.com/007darkmatter5/Couchbox/releases/download/v0.6.10/SHA256SUMS.txt",
+    "sha256": "89007cdf45750aba6d0d20196667d6e6bfa62bf8ca03f2438355bb5e54c4ea26"
+   },
+   "targets": {
+    "pc": {
+     "name": "couchbox-0.6.10-pc-update.ext4.xz",
+     "url": "https://github.com/007darkmatter5/Couchbox/releases/download/v0.6.10/couchbox-0.6.10-pc-update.ext4.xz",
+     "size": 541246652,
+     "sha256": "187085b09dd9a3cc060818ce4f567323c721bd0809dd7ffb2dfc45246e6ee3a2"
+    },
+    "pi4": {
+     "name": "couchbox-0.6.10-pi4-update.ext4.xz",
+     "url": "https://github.com/007darkmatter5/Couchbox/releases/download/v0.6.10/couchbox-0.6.10-pi4-update.ext4.xz",
+     "size": 495156036,
+     "sha256": "81b2c8fac52ae4c7416af0515508f4c5946d4d701aeb255db38f6306f7df0e24"
+    },
+    "pi5": {
+     "name": "couchbox-0.6.10-pi5-update.ext4.xz",
+     "url": "https://github.com/007darkmatter5/Couchbox/releases/download/v0.6.10/couchbox-0.6.10-pi5-update.ext4.xz",
+     "size": 495156036,
+     "sha256": "81b2c8fac52ae4c7416af0515508f4c5946d4d701aeb255db38f6306f7df0e24"
+    }
+   }
+  },
+  {
+   "version": "0.6.9",
+   "tag": "v0.6.9",
+   "prerelease": true,
+   "channel": "prerelease",
+   "published": "2026-12-06T20:52:58Z",
+   "sums": {
+    "url": "https://github.com/007darkmatter5/Couchbox/releases/download/v0.6.9/SHA256SUMS.txt",
+    "sha256": "acf7d593ed8850a7f45620b41130fffb2bce5a5985d29480d524c6dece1a7494"
+   },
+   "targets": {
+    "pc": {
+     "name": "couchbox-0.6.9-pc-update.ext4.xz",
+     "url": "https://github.com/007darkmatter5/Couchbox/releases/download/v0.6.9/couchbox-0.6.9-pc-update.ext4.xz",
+     "size": 541527132,
+     "sha256": "a5c471f6f80008088a5f0d3da77ef442c04dffe596135e25a4f3a40879609eae"
+    },
+    "pi4": {
+     "name": "couchbox-0.6.9-pi4-update.ext4.xz",
+     "url": "https://github.com/007darkmatter5/Couchbox/releases/download/v0.6.9/couchbox-0.6.9-pi4-update.ext4.xz",
+     "size": 495135708,
+     "sha256": "dd4acfc7d46402f5d885655a581f0f413033a5a7de1cb32f848fea15fc4afb56"
+    },
+    "pi5": {
+     "name": "couchbox-0.6.9-pi5-update.ext4.xz",
+     "url": "https://github.com/007darkmatter5/Couchbox/releases/download/v0.6.9/couchbox-0.6.9-pi5-update.ext4.xz",
+     "size": 495135708,
+     "sha256": "dd4acfc7d46402f5d885655a581f0f413033a5a7de1cb32f848fea15fc4afb56"
+    }
+   }
+  },
+  {
+   "version": "0.6.8",
+   "tag": "v0.6.8",
+   "prerelease": true,
+   "channel": "prerelease",
+   "published": "2026-12-06T16:48:10Z",
+   "sums": {
+    "url": "https://github.com/007darkmatter5/Couchbox/releases/download/v0.6.8/SHA256SUMS.txt",
+    "sha256": "fef663d0030c01c476f4c5507197863185d07bd7dddef69768c8a4982a5b5261"
+   },
+   "targets": {
+    "pc": {
+     "name": "couchbox-0.6.8-pc-update.ext4.xz",
+     "url": "https://github.com/007darkmatter5/Couchbox/releases/download/v0.6.8/couchbox-0.6.8-pc-update.ext4.xz",
+     "size": 541375256,
+     "sha256": "a2afdfd48a2a93801f81b1449385347998171f7797d794bc1f473f98f3d54b11"
+    },
+    "pi4": {
+     "name": "couchbox-0.6.8-pi4-update.ext4.xz",
+     "url": "https://github.com/007darkmatter5/Couchbox/releases/download/v0.6.8/couchbox-0.6.8-pi4-update.ext4.xz",
+     "size": 495101584,
+     "sha256": "f0a626a8f9fbe3d8fdb75384d1d2f4aaaa20e386464d83ef27f823d25da014cf"
+    },
+    "pi5": {
+     "name": "couchbox-0.6.8-pi5-update.ext4.xz",
+     "url": "https://github.com/007darkmatter5/Couchbox/releases/download/v0.6.8/couchbox-0.6.8-pi5-update.ext4.xz",
+     "size": 495101584,
+     "sha256": "f0a626a8f9fbe3d8fdb75384d1d2f4aaaa20e386464d83ef27f823d25da014cf"
+    }
+   }
+  },
+  {
+   "version": "0.6.7",
+   "tag": "v0.6.7",
+   "prerelease": true,
+   "channel": "prerelease",
+   "published": "2026-12-06T03:38:28Z",
+   "sums": {
+    "url": "https://github.com/007darkmatter5/Couchbox/releases/download/v0.6.7/SHA256SUMS.txt",
+    "sha256": "3e714de36f2dd5de3336dc8e92d27fa18c1597bafb76db33773f675d3f2e4625"
+   },
+   "targets": {
+    "pc": {
+     "name": "couchbox-0.6.7-pc-update.ext4.xz",
+     "url": "https://github.com/007darkmatter5/Couchbox/releases/download/v0.6.7/couchbox-0.6.7-pc-update.ext4.xz",
+     "size": 540947824,
+     "sha256": "ee20de49eec240afc14dc2c75b3011f409e1b63cc860e0e2755304ce8528c9e4"
+    },
+    "pi4": {
+     "name": "couchbox-0.6.7-pi4-update.ext4.xz",
+     "url": "https://github.com/007darkmatter5/Couchbox/releases/download/v0.6.7/couchbox-0.6.7-pi4-update.ext4.xz",
+     "size": 493948484,
+     "sha256": "3ccfa5ab521f43dce26c183ad1cf532db9700fcf8e30626def0ed89b6e5ee64c"
+    },
+    "pi5": {
+     "name": "couchbox-0.6.7-pi5-update.ext4.xz",
+     "url": "https://github.com/007darkmatter5/Couchbox/releases/download/v0.6.7/couchbox-0.6.7-pi5-update.ext4.xz",
+     "size": 493948484,
+     "sha256": "3ccfa5ab521f43dce26c183ad1cf532db9700fcf8e30626def0ed89b6e5ee64c"
+    }
+   }
+  },
+  {
+   "version": "0.6.6",
+   "tag": "v0.6.6",
+   "prerelease": true,
+   "channel": "prerelease",
+   "published": "2026-12-05T22:37:20Z",
+   "sums": {
+    "url": "https://github.com/007darkmatter5/Couchbox/releases/download/v0.6.6/SHA256SUMS.txt",
+    "sha256": "52098cefd63222929b60526670c89bf2ee591f9be77dee57465ca804e84b8f6d"
+   },
+   "targets": {
+    "pc": {
+     "name": "couchbox-0.6.6-pc-update.ext4.xz",
+     "url": "https://github.com/007darkmatter5/Couchbox/releases/download/v0.6.6/couchbox-0.6.6-pc-update.ext4.xz",
+     "size": 540936064,
+     "sha256": "7d3b6eefa1173cfa45cf930a3b6d5fd5a9bcc898f9fe34c83a2af227f266acaf"
+    },
+    "pi4": {
+     "name": "couchbox-0.6.6-pi4-update.ext4.xz",
+     "url": "https://github.com/007darkmatter5/Couchbox/releases/download/v0.6.6/couchbox-0.6.6-pi4-update.ext4.xz",
+     "size": 493926224,
+     "sha256": "d3310494c392832a484d1a326ca80d25649b9da0fe7b9afb13c435f5fb99418d"
+    },
+    "pi5": {
+     "name": "couchbox-0.6.6-pi5-update.ext4.xz",
+     "url": "https://github.com/007darkmatter5/Couchbox/releases/download/v0.6.6/couchbox-0.6.6-pi5-update.ext4.xz",
+     "size": 493926224,
+     "sha256": "d3310494c392832a484d1a326ca80d25649b9da0fe7b9afb13c435f5fb99418d"
+    }
+   }
+  },
+  {
+   "version": "0.6.5",
+   "tag": "v0.6.5",
+   "prerelease": true,
+   "channel": "prerelease",
+   "published": "2026-12-05T21:28:45Z",
+   "sums": {
+    "url": "https://github.com/007darkmatter5/Couchbox/releases/download/v0.6.5/SHA256SUMS.txt",
+    "sha256": "dc61ed7d0978a99052b3a708ccc997ac1f8cfc07859c250a63a483540a67671d"
+   },
+   "targets": {
+    "pc": {
+     "name": "couchbox-0.6.5-pc-update.ext4.xz",
+     "url": "https://github.com/007darkmatter5/Couchbox/releases/download/v0.6.5/couchbox-0.6.5-pc-update.ext4.xz",
+     "size": 536993520,
+     "sha256": "fd70d5271f23559f9620101bea20bdcc2a7dbcbf941b8e08a4a1b32f25c9916e"
+    },
+    "pi4": {
+     "name": "couchbox-0.6.5-pi4-update.ext4.xz",
+     "url": "https://github.com/007darkmatter5/Couchbox/releases/download/v0.6.5/couchbox-0.6.5-pi4-update.ext4.xz",
+     "size": 491455408,
+     "sha256": "1c512a8654665cb7fc0c06359d6d8c01ab8d30c3e6e2f2b70437442f52f43365"
+    },
+    "pi5": {
+     "name": "couchbox-0.6.5-pi5-update.ext4.xz",
+     "url": "https://github.com/007darkmatter5/Couchbox/releases/download/v0.6.5/couchbox-0.6.5-pi5-update.ext4.xz",
+     "size": 491455408,
+     "sha256": "1c512a8654665cb7fc0c06359d6d8c01ab8d30c3e6e2f2b70437442f52f43365"
+    }
+   }
+  },
+  {
+   "version": "0.6.4",
+   "tag": "v0.6.4",
+   "prerelease": true,
+   "channel": "prerelease",
+   "published": "2026-12-05T18:14:40Z",
+   "sums": {
+    "url": "https://github.com/007darkmatter5/Couchbox/releases/download/v0.6.4/SHA256SUMS.txt",
+    "sha256": "d4d19a23f9f95fa8ccfa4283eca795ff9fc9c11de3b02b0f3797a13477a06e13"
+   },
+   "targets": {
+    "pc": {
+     "name": "couchbox-0.6.4-pc-update.ext4.xz",
+     "url": "https://github.com/007darkmatter5/Couchbox/releases/download/v0.6.4/couchbox-0.6.4-pc-update.ext4.xz",
+     "size": 537139180,
+     "sha256": "c8eb2950f3217de65487d6fa3fee12da6aeaee46b00d9304e31d7d73bce71e5f"
+    },
+    "pi4": {
+     "name": "couchbox-0.6.4-pi4-update.ext4.xz",
+     "url": "https://github.com/007darkmatter5/Couchbox/releases/download/v0.6.4/couchbox-0.6.4-pi4-update.ext4.xz",
+     "size": 491450400,
+     "sha256": "448245299cc065884c8a99426418ff9c1cea8392578b6acbd49a4bafd72caa82"
+    },
+    "pi5": {
+     "name": "couchbox-0.6.4-pi5-update.ext4.xz",
+     "url": "https://github.com/007darkmatter5/Couchbox/releases/download/v0.6.4/couchbox-0.6.4-pi5-update.ext4.xz",
+     "size": 491450400,
+     "sha256": "448245299cc065884c8a99426418ff9c1cea8392578b6acbd49a4bafd72caa82"
+    }
+   }
+  },
+  {
+   "version": "0.6.3",
+   "tag": "v0.6.3",
+   "prerelease": true,
+   "channel": "prerelease",
+   "published": "2026-12-05T17:14:07Z",
+   "sums": {
+    "url": "https://github.com/007darkmatter5/Couchbox/releases/download/v0.6.3/SHA256SUMS.txt",
+    "sha256": "bcec5088808c2df37752e60c0de889bf4b5ae85967b434873b7e9aec06344333"
+   },
+   "targets": {
+    "pc": {
+     "name": "couchbox-0.6.3-pc-update.ext4.xz",
+     "url": "https://github.com/007darkmatter5/Couchbox/releases/download/v0.6.3/couchbox-0.6.3-pc-update.ext4.xz",
+     "size": 520525140,
+     "sha256": "32b08b669ab62c4a0dd832e099ff071b3a325baee60138a2005e2e5a0e9c012b"
+    },
+    "pi4": {
+     "name": "couchbox-0.6.3-pi4-update.ext4.xz",
+     "url": "https://github.com/007darkmatter5/Couchbox/releases/download/v0.6.3/couchbox-0.6.3-pi4-update.ext4.xz",
+     "size": 475044048,
+     "sha256": "bba12328e8d9e7886bc0fedddca4879ad48bc6bba57a5b8b9c3197e4cf8888c2"
+    },
+    "pi5": {
+     "name": "couchbox-0.6.3-pi5-update.ext4.xz",
+     "url": "https://github.com/007darkmatter5/Couchbox/releases/download/v0.6.3/couchbox-0.6.3-pi5-update.ext4.xz",
+     "size": 475044048,
+     "sha256": "bba12328e8d9e7886bc0fedddca4879ad48bc6bba57a5b8b9c3197e4cf8888c2"
+    }
+   }
+  },
+  {
+   "version": "0.6.2",
+   "tag": "v0.6.2",
+   "prerelease": true,
+   "channel": "prerelease",
+   "published": "2026-12-05T15:19:12Z",
+   "sums": {
+    "url": "https://github.com/007darkmatter5/Couchbox/releases/download/v0.6.2/SHA256SUMS.txt",
+    "sha256": "72a536f4b7f1375e2d37ff2d623ec27bf4e0ff3f07d8546da825ed4bab2ddfbe"
+   },
+   "targets": {
+    "pc": {
+     "name": "couchbox-0.6.2-pc-update.ext4.xz",
+     "url": "https://github.com/007darkmatter5/Couchbox/releases/download/v0.6.2/couchbox-0.6.2-pc-update.ext4.xz",
+     "size": 519997676,
+     "sha256": "d57d93229c346ff6b84c9c80009c0c5a98be593296b80ae06f10ea1f53f3731a"
+    },
+    "pi4": {
+     "name": "couchbox-0.6.2-pi4-update.ext4.xz",
+     "url": "https://github.com/007darkmatter5/Couchbox/releases/download/v0.6.2/couchbox-0.6.2-pi4-update.ext4.xz",
+     "size": 474809524,
+     "sha256": "6cba04997e90c91ad73138b5886f6c2c44a5b85da51f435f02bc773f55140db4"
+    },
+    "pi5": {
+     "name": "couchbox-0.6.2-pi5-update.ext4.xz",
+     "url": "https://github.com/007darkmatter5/Couchbox/releases/download/v0.6.2/couchbox-0.6.2-pi5-update.ext4.xz",
+     "size": 474809524,
+     "sha256": "6cba04997e90c91ad73138b5886f6c2c44a5b85da51f435f02bc773f55140db4"
+    }
+   }
+  },
+  {
+   "version": "0.6.1",
+   "tag": "v0.6.1",
+   "prerelease": true,
+   "channel": "prerelease",
+   "published": "2026-12-04T23:31:41Z",
+   "sums": {
+    "url": "https://github.com/007darkmatter5/Couchbox/releases/download/v0.6.1/SHA256SUMS.txt",
+    "sha256": "7f73c1da190e7c3e595bec9ed5b61325ead7d81d5efc2a8574becf16a67b991a"
+   },
+   "targets": {
+    "pc": {
+     "name": "couchbox-0.6.1-pc-update.ext4.xz",
+     "url": "https://github.com/007darkmatter5/Couchbox/releases/download/v0.6.1/couchbox-0.6.1-pc-update.ext4.xz",
+     "size": 520183564,
+     "sha256": "cbf0d64587e2ac88d1f280b988cf258a88deada3aa4b83a6320e0d3c2c468c9b"
+    },
+    "pi4": {
+     "name": "couchbox-0.6.1-pi4-update.ext4.xz",
+     "url": "https://github.com/007darkmatter5/Couchbox/releases/download/v0.6.1/couchbox-0.6.1-pi4-update.ext4.xz",
+     "size": 474841236,
+     "sha256": "aaa619ef426eac10ef40e397c3fba02c8458b087fa504dacd848e8af67cd12a8"
+    },
+    "pi5": {
+     "name": "couchbox-0.6.1-pi5-update.ext4.xz",
+     "url": "https://github.com/007darkmatter5/Couchbox/releases/download/v0.6.1/couchbox-0.6.1-pi5-update.ext4.xz",
+     "size": 474841236,
+     "sha256": "aaa619ef426eac10ef40e397c3fba02c8458b087fa504dacd848e8af67cd12a8"
+    }
+   }
+  },
+  {
+   "version": "0.6.0",
+   "tag": "v0.6.0",
+   "prerelease": true,
+   "channel": "prerelease",
+   "published": "2026-12-04T21:38:29Z",
+   "sums": {
+    "url": "https://github.com/007darkmatter5/Couchbox/releases/download/v0.6.0/SHA256SUMS.txt",
+    "sha256": "8e350add810b3c30d6c4cb6f16d811a74d28c9a50e92afda9f78e1f940a81a29"
+   },
+   "targets": {
+    "pc": {
+     "name": "couchbox-0.6.0-pc-update.ext4.xz",
+     "url": "https://github.com/007darkmatter5/Couchbox/releases/download/v0.6.0/couchbox-0.6.0-pc-update.ext4.xz",
+     "size": 520168224,
+     "sha256": "ce5f77cfb7ccec5ee8dd74a45de59b65ef6a1c8a008834479f390be8d4f8e656"
+    },
+    "pi4": {
+     "name": "couchbox-0.6.0-pi4-update.ext4.xz",
+     "url": "https://github.com/007darkmatter5/Couchbox/releases/download/v0.6.0/couchbox-0.6.0-pi4-update.ext4.xz",
+     "size": 474850260,
+     "sha256": "77c4f2de6454da9b0b47d0525762fb0d3105516d14b01012c58b1bafbc998b28"
+    },
+    "pi5": {
+     "name": "couchbox-0.6.0-pi5-update.ext4.xz",
+     "url": "https://github.com/007darkmatter5/Couchbox/releases/download/v0.6.0/couchbox-0.6.0-pi5-update.ext4.xz",
+     "size": 474850260,
+     "sha256": "77c4f2de6454da9b0b47d0525762fb0d3105516d14b01012c58b1bafbc998b28"
+    }
+   }
+  },
+  {
+   "version": "0.5.1",
+   "tag": "v0.5.1",
+   "prerelease": true,
+   "channel": "prerelease",
+   "published": "2026-12-04T16:08:07Z",
+   "sums": {
+    "url": "https://github.com/007darkmatter5/Couchbox/releases/download/v0.5.1/SHA256SUMS.txt",
+    "sha256": "5a6b623bd63495b78278f5e4f6015aef6101d7b696f5fc93ab4a159a1952c6cf"
+   },
+   "targets": {
+    "pc": {
+     "name": "couchbox-0.5.1-pc-update.ext4.xz",
+     "url": "https://github.com/007darkmatter5/Couchbox/releases/download/v0.5.1/couchbox-0.5.1-pc-update.ext4.xz",
+     "size": 513419624,
+     "sha256": "c2d92343181f7916ff12ff72b8b2ef5f459fe77742e3a7834667e5c711e2a1aa"
+    },
+    "pi4": {
+     "name": "couchbox-0.5.1-pi4-update.ext4.xz",
+     "url": "https://github.com/007darkmatter5/Couchbox/releases/download/v0.5.1/couchbox-0.5.1-pi4-update.ext4.xz",
+     "size": 469531764,
+     "sha256": "0b565f018e9a8daaff07944484e2dc30f3a25127845f5bba18487ff4cf5797fc"
+    },
+    "pi5": {
+     "name": "couchbox-0.5.1-pi5-update.ext4.xz",
+     "url": "https://github.com/007darkmatter5/Couchbox/releases/download/v0.5.1/couchbox-0.5.1-pi5-update.ext4.xz",
+     "size": 469531764,
+     "sha256": "0b565f018e9a8daaff07944484e2dc30f3a25127845f5bba18487ff4cf5797fc"
+    }
+   }
+  },
+  {
+   "version": "0.5.0",
+   "tag": "v0.5.0",
+   "prerelease": true,
+   "channel": "prerelease",
+   "published": "2026-12-04T04:00:22Z",
+   "sums": {
+    "url": "https://github.com/007darkmatter5/Couchbox/releases/download/v0.5.0/SHA256SUMS.txt",
+    "sha256": "d5cad9ab76e214f3272d3d356beabf50daad330708afa66839a2f7fe8200c238"
+   },
+   "targets": {
+    "pc": {
+     "name": "couchbox-0.5.0-pc-update.ext4.xz",
+     "url": "https://github.com/007darkmatter5/Couchbox/releases/download/v0.5.0/couchbox-0.5.0-pc-update.ext4.xz",
+     "size": 503788692,
+     "sha256": "488db0a4b6bb1c16c119cbfb6488c3144dabd2e44f633170bcd79e7966011eaf"
+    },
+    "pi4": {
+     "name": "couchbox-0.5.0-pi4-update.ext4.xz",
+     "url": "https://github.com/007darkmatter5/Couchbox/releases/download/v0.5.0/couchbox-0.5.0-pi4-update.ext4.xz",
+     "size": 459373188,
+     "sha256": "25dadf2fa2236acfb3b04ac658561be47b952e81bd2cb3a6b880d1e4461e913f"
+    },
+    "pi5": {
+     "name": "couchbox-0.5.0-pi5-update.ext4.xz",
+     "url": "https://github.com/007darkmatter5/Couchbox/releases/download/v0.5.0/couchbox-0.5.0-pi5-update.ext4.xz",
+     "size": 459373188,
+     "sha256": "25dadf2fa2236acfb3b04ac658561be47b952e81bd2cb3a6b880d1e4461e913f"
+    }
+   }
+  },
+  {
+   "version": "0.4.9",
+   "tag": "v0.4.9",
+   "prerelease": true,
+   "channel": "prerelease",
+   "published": "2026-12-04T00:57:00Z",
+   "sums": {
+    "url": "https://github.com/007darkmatter5/Couchbox/releases/download/v0.4.9/SHA256SUMS.txt",
+    "sha256": "4a21d0f075221b9b6fe9077c7ad7132012df5b699e74fde1798e4d7568fa9c54"
+   },
+   "targets": {
+    "pc": {
+     "name": "couchbox-0.4.9-pc-update.ext4.xz",
+     "url": "https://github.com/007darkmatter5/Couchbox/releases/download/v0.4.9/couchbox-0.4.9-pc-update.ext4.xz",
+     "size": 503755484,
+     "sha256": "48193e4e019cff7bcd1b20f2b82fb9c68a92fc0eeeee989adfe0455d3175f8b5"
+    },
+    "pi4": {
+     "name": "couchbox-0.4.9-pi4-update.ext4.xz",
+     "url": "https://github.com/007darkmatter5/Couchbox/releases/download/v0.4.9/couchbox-0.4.9-pi4-update.ext4.xz",
+     "size": 459366924,
+     "sha256": "5b30a3db551646916dc20a5a1ecd2c419451252cd04c292e745fe8cfc85e5b41"
+    },
+    "pi5": {
+     "name": "couchbox-0.4.9-pi5-update.ext4.xz",
+     "url": "https://github.com/007darkmatter5/Couchbox/releases/download/v0.4.9/couchbox-0.4.9-pi5-update.ext4.xz",
+     "size": 459366924,
+     "sha256": "5b30a3db551646916dc20a5a1ecd2c419451252cd04c292e745fe8cfc85e5b41"
+    }
+   }
+  },
+  {
+   "version": "0.4.8",
+   "tag": "v0.4.8",
+   "prerelease": true,
+   "channel": "prerelease",
+   "published": "2026-12-03T23:48:05Z",
+   "sums": {
+    "url": "https://github.com/007darkmatter5/Couchbox/releases/download/v0.4.8/SHA256SUMS.txt",
+    "sha256": "1199910fbd741bb7854febfd22082c16d06b9a552d68a77c620491844ff1c293"
+   },
+   "targets": {
+    "pc": {
+     "name": "couchbox-0.4.8-pc-update.ext4.xz",
+     "url": "https://github.com/007darkmatter5/Couchbox/releases/download/v0.4.8/couchbox-0.4.8-pc-update.ext4.xz",
+     "size": 503916188,
+     "sha256": "a2f8e38165672619d1f7b3ee37ad72202e6adc883fe689006f2d01a047874860"
+    },
+    "pi4": {
+     "name": "couchbox-0.4.8-pi4-update.ext4.xz",
+     "url": "https://github.com/007darkmatter5/Couchbox/releases/download/v0.4.8/couchbox-0.4.8-pi4-update.ext4.xz",
+     "size": 459405640,
+     "sha256": "1ae0f2600ed7f249a75d743f1692c2f27ad0bb141b993d3cc8cd1a12cdf06e30"
+    },
+    "pi5": {
+     "name": "couchbox-0.4.8-pi5-update.ext4.xz",
+     "url": "https://github.com/007darkmatter5/Couchbox/releases/download/v0.4.8/couchbox-0.4.8-pi5-update.ext4.xz",
+     "size": 459405640,
+     "sha256": "1ae0f2600ed7f249a75d743f1692c2f27ad0bb141b993d3cc8cd1a12cdf06e30"
+    }
+   }
+  },
+  {
+   "version": "0.4.7",
+   "tag": "v0.4.7",
+   "prerelease": true,
+   "channel": "prerelease",
+   "published": "2026-12-03T20:22:09Z",
+   "sums": {
+    "url": "https://github.com/007darkmatter5/Couchbox/releases/download/v0.4.7/SHA256SUMS.txt",
+    "sha256": "a83f742d5d51339faf6908232d98fb378d593f541cec5b33638cb4199981feb9"
+   },
+   "targets": {
+    "pc": {
+     "name": "couchbox-0.4.7-pc-update.ext4.xz",
+     "url": "https://github.com/007darkmatter5/Couchbox/releases/download/v0.4.7/couchbox-0.4.7-pc-update.ext4.xz",
+     "size": 503767712,
+     "sha256": "ec0255ccb4cc6cd153d34b63c7709b6074e88bdba1a99e182c81cd8820d5b782"
+    },
+    "pi4": {
+     "name": "couchbox-0.4.7-pi4-update.ext4.xz",
+     "url": "https://github.com/007darkmatter5/Couchbox/releases/download/v0.4.7/couchbox-0.4.7-pi4-update.ext4.xz",
+     "size": 459406728,
+     "sha256": "d08f4a9f3f1968c46f7750536dadb6bfcabe4746e84be2d331a96733f8a085a0"
+    },
+    "pi5": {
+     "name": "couchbox-0.4.7-pi5-update.ext4.xz",
+     "url": "https://github.com/007darkmatter5/Couchbox/releases/download/v0.4.7/couchbox-0.4.7-pi5-update.ext4.xz",
+     "size": 459406728,
+     "sha256": "d08f4a9f3f1968c46f7750536dadb6bfcabe4746e84be2d331a96733f8a085a0"
+    }
+   }
+  },
+  {
+   "version": "0.4.6",
+   "tag": "v0.4.6",
+   "prerelease": true,
+   "channel": "prerelease",
+   "published": "2026-12-03T18:05:55Z",
+   "sums": {
+    "url": "https://github.com/007darkmatter5/Couchbox/releases/download/v0.4.6/SHA256SUMS.txt",
+    "sha256": "19487147e7bc5da3de4ea1e35a9fdb62226ac5feedc221555f063e2700fea14e"
+   },
+   "targets": {
+    "pc": {
+     "name": "couchbox-0.4.6-pc-update.ext4.xz",
+     "url": "https://github.com/007darkmatter5/Couchbox/releases/download/v0.4.6/couchbox-0.4.6-pc-update.ext4.xz",
+     "size": 503761084,
+     "sha256": "e67919c8d8bc80dd4e7f9d7ea24f4197c4e57aa0925812a800df02a8ae05dda5"
+    },
+    "pi4": {
+     "name": "couchbox-0.4.6-pi4-update.ext4.xz",
+     "url": "https://github.com/007darkmatter5/Couchbox/releases/download/v0.4.6/couchbox-0.4.6-pi4-update.ext4.xz",
+     "size": 459392084,
+     "sha256": "b65fecb7694a7302154ffa29667e2e286e805d14893f1258ba3cd29108fe0f12"
+    },
+    "pi5": {
+     "name": "couchbox-0.4.6-pi5-update.ext4.xz",
+     "url": "https://github.com/007darkmatter5/Couchbox/releases/download/v0.4.6/couchbox-0.4.6-pi5-update.ext4.xz",
+     "size": 459392084,
+     "sha256": "b65fecb7694a7302154ffa29667e2e286e805d14893f1258ba3cd29108fe0f12"
+    }
+   }
+  },
+  {
+   "version": "0.4.5",
+   "tag": "v0.4.5",
+   "prerelease": true,
+   "channel": "prerelease",
+   "published": "2026-12-03T14:21:04Z",
+   "sums": {
+    "url": "https://github.com/007darkmatter5/Couchbox/releases/download/v0.4.5/SHA256SUMS.txt",
+    "sha256": "7a04df3c768cf3b28382906a9ec1f7172970c709990c02e7cc9962a4aa969e66"
+   },
+   "targets": {
+    "pc": {
+     "name": "couchbox-0.4.5-pc-update.ext4.xz",
+     "url": "https://github.com/007darkmatter5/Couchbox/releases/download/v0.4.5/couchbox-0.4.5-pc-update.ext4.xz",
+     "size": 503189068,
+     "sha256": "16c37da6c90bd48f6fc8b966e446f65e2bed66a588fc366081bcebf712bf5537"
+    },
+    "pi4": {
+     "name": "couchbox-0.4.5-pi4-update.ext4.xz",
+     "url": "https://github.com/007darkmatter5/Couchbox/releases/download/v0.4.5/couchbox-0.4.5-pi4-update.ext4.xz",
+     "size": 458689268,
+     "sha256": "2ad689062723eee51ec89031ffb3637993f31c7d31cc6209a96f94e1ec8dc12e"
+    },
+    "pi5": {
+     "name": "couchbox-0.4.5-pi5-update.ext4.xz",
+     "url": "https://github.com/007darkmatter5/Couchbox/releases/download/v0.4.5/couchbox-0.4.5-pi5-update.ext4.xz",
+     "size": 458689268,
+     "sha256": "2ad689062723eee51ec89031ffb3637993f31c7d31cc6209a96f94e1ec8dc12e"
+    }
+   }
+  },
+  {
+   "version": "0.4.4",
+   "tag": "v0.4.4",
+   "prerelease": true,
+   "channel": "prerelease",
+   "published": "2026-12-03T01:57:15Z",
+   "sums": {
+    "url": "https://github.com/007darkmatter5/Couchbox/releases/download/v0.4.4/SHA256SUMS.txt",
+    "sha256": "c20ccae464c7371772b1ca0efa3410fa46ec7aef2fe410613b600e1a9ab3a7eb"
+   },
+   "targets": {
+    "pc": {
+     "name": "couchbox-0.4.4-pc-update.ext4.xz",
+     "url": "https://github.com/007darkmatter5/Couchbox/releases/download/v0.4.4/couchbox-0.4.4-pc-update.ext4.xz",
+     "size": 503114408,
+     "sha256": "02d1bbd8d3fbee38fcf2f26df0717eb1a5a5db619bb155fe5423274f6798115c"
+    },
+    "pi4": {
+     "name": "couchbox-0.4.4-pi4-update.ext4.xz",
+     "url": "https://github.com/007darkmatter5/Couchbox/releases/download/v0.4.4/couchbox-0.4.4-pi4-update.ext4.xz",
+     "size": 458671684,
+     "sha256": "a290d60a2594fda731a6a8616a9966691daad83b6d98ab395fc723da2a4dac3e"
+    },
+    "pi5": {
+     "name": "couchbox-0.4.4-pi5-update.ext4.xz",
+     "url": "https://github.com/007darkmatter5/Couchbox/releases/download/v0.4.4/couchbox-0.4.4-pi5-update.ext4.xz",
+     "size": 458671684,
+     "sha256": "a290d60a2594fda731a6a8616a9966691daad83b6d98ab395fc723da2a4dac3e"
+    }
+   }
+  },
+  {
+   "version": "0.4.3",
+   "tag": "v0.4.3",
+   "prerelease": true,
+   "channel": "prerelease",
+   "published": "2026-12-02T23:56:36Z",
+   "sums": {
+    "url": "https://github.com/007darkmatter5/Couchbox/releases/download/v0.4.3/SHA256SUMS.txt",
+    "sha256": "891e9f66ac7416bdd394cfb7e50e874bdcd8a3561758626b2db6bb10c97b2e77"
+   },
+   "targets": {
+    "pc": {
+     "name": "couchbox-0.4.3-pc-update.ext4.xz",
+     "url": "https://github.com/007darkmatter5/Couchbox/releases/download/v0.4.3/couchbox-0.4.3-pc-update.ext4.xz",
+     "size": 502857820,
+     "sha256": "fcfdb5358a406d090b42ded7a5f5869de859338389a5db7885e999299ced5743"
+    },
+    "pi4": {
+     "name": "couchbox-0.4.3-pi4-update.ext4.xz",
+     "url": "https://github.com/007darkmatter5/Couchbox/releases/download/v0.4.3/couchbox-0.4.3-pi4-update.ext4.xz",
+     "size": 458687112,
+     "sha256": "3c82071b40b18b84712eaa7a4058d3db34b3ae7646896b98094e64c43447228b"
+    },
+    "pi5": {
+     "name": "couchbox-0.4.3-pi5-update.ext4.xz",
+     "url": "https://github.com/007darkmatter5/Couchbox/releases/download/v0.4.3/couchbox-0.4.3-pi5-update.ext4.xz",
+     "size": 458687112,
+     "sha256": "3c82071b40b18b84712eaa7a4058d3db34b3ae7646896b98094e64c43447228b"
+    }
+   }
+  },
+  {
+   "version": "0.4.2",
+   "tag": "v0.4.2",
+   "prerelease": true,
+   "channel": "prerelease",
+   "published": "2026-12-02T20:52:33Z",
+   "sums": {
+    "url": "https://github.com/007darkmatter5/Couchbox/releases/download/v0.4.2/SHA256SUMS.txt",
+    "sha256": "29745a2ab9dc51941bce45bf17f53abcaca7c52ad0532dc83f453202268b3109"
+   },
+   "targets": {
+    "pc": {
+     "name": "couchbox-0.4.2-pc-update.ext4.xz",
+     "url": "https://github.com/007darkmatter5/Couchbox/releases/download/v0.4.2/couchbox-0.4.2-pc-update.ext4.xz",
+     "size": 502826020,
+     "sha256": "f7fa2d630e5b82a8fbfb49d92efbb0f3b0ba04437d16b7b5a866ff010aee5172"
+    },
+    "pi4": {
+     "name": "couchbox-0.4.2-pi4-update.ext4.xz",
+     "url": "https://github.com/007darkmatter5/Couchbox/releases/download/v0.4.2/couchbox-0.4.2-pi4-update.ext4.xz",
+     "size": 458642460,
+     "sha256": "63bb7dbaaa10c5ab86e0153d2f4ea7d4a19485a86e335d9cfb340aa70e68edb8"
+    },
+    "pi5": {
+     "name": "couchbox-0.4.2-pi5-update.ext4.xz",
+     "url": "https://github.com/007darkmatter5/Couchbox/releases/download/v0.4.2/couchbox-0.4.2-pi5-update.ext4.xz",
+     "size": 458642460,
+     "sha256": "63bb7dbaaa10c5ab86e0153d2f4ea7d4a19485a86e335d9cfb340aa70e68edb8"
+    }
+   }
+  },
+  {
+   "version": "0.4.1",
+   "tag": "v0.4.1",
+   "prerelease": true,
+   "channel": "prerelease",
+   "published": "2026-12-02T19:36:55Z",
+   "sums": {
+    "url": "https://github.com/007darkmatter5/Couchbox/releases/download/v0.4.1/SHA256SUMS.txt",
+    "sha256": "576fadbd2f6356e86e0471981e8c2b29761ac4cd0ed339b89bea8394a6699be7"
+   },
+   "targets": {
+    "pc": {
+     "name": "couchbox-0.4.1-pc-update.ext4.xz",
+     "url": "https://github.com/007darkmatter5/Couchbox/releases/download/v0.4.1/couchbox-0.4.1-pc-update.ext4.xz",
+     "size": 502856484,
+     "sha256": "080c3a15b766faff3fc8142b663a64acd027912a0e485f70b807f5c25aa972a4"
+    },
+    "pi4": {
+     "name": "couchbox-0.4.1-pi4-update.ext4.xz",
+     "url": "https://github.com/007darkmatter5/Couchbox/releases/download/v0.4.1/couchbox-0.4.1-pi4-update.ext4.xz",
+     "size": 458665364,
+     "sha256": "ae8197dbd46b3c3c3f2e39a19274db8a957688278f2a1047a54e1bfe12316c49"
+    },
+    "pi5": {
+     "name": "couchbox-0.4.1-pi5-update.ext4.xz",
+     "url": "https://github.com/007darkmatter5/Couchbox/releases/download/v0.4.1/couchbox-0.4.1-pi5-update.ext4.xz",
+     "size": 458665364,
+     "sha256": "ae8197dbd46b3c3c3f2e39a19274db8a957688278f2a1047a54e1bfe12316c49"
+    }
+   }
+  },
+  {
+   "version": "0.4.0",
+   "tag": "v0.4.0",
+   "prerelease": true,
+   "channel": "prerelease",
+   "published": "2026-12-02T15:20:38Z",
+   "sums": {
+    "url": "https://github.com/007darkmatter5/Couchbox/releases/download/v0.4.0/SHA256SUMS.txt",
+    "sha256": "5e18baa788f8382f36dffa129254901fc0cd644cbc72323049061491555dcd25"
+   },
+   "targets": {
+    "pc": {
+     "name": "couchbox-0.4.0-pc-update.ext4.xz",
+     "url": "https://github.com/007darkmatter5/Couchbox/releases/download/v0.4.0/couchbox-0.4.0-pc-update.ext4.xz",
+     "size": 502826700,
+     "sha256": "896d414339476e288223722dd5156420de905f376c4b8a9f530fc28be8e374f4"
+    },
+    "pi4": {
+     "name": "couchbox-0.4.0-pi4-update.ext4.xz",
+     "url": "https://github.com/007darkmatter5/Couchbox/releases/download/v0.4.0/couchbox-0.4.0-pi4-update.ext4.xz",
+     "size": 458686384,
+     "sha256": "4bf38e0c83e4cc8e55fc434d1c448c6277ceb4d0d919d86943742d63fd3e95fd"
+    },
+    "pi5": {
+     "name": "couchbox-0.4.0-pi5-update.ext4.xz",
+     "url": "https://github.com/007darkmatter5/Couchbox/releases/download/v0.4.0/couchbox-0.4.0-pi5-update.ext4.xz",
+     "size": 458686384,
+     "sha256": "4bf38e0c83e4cc8e55fc434d1c448c6277ceb4d0d919d86943742d63fd3e95fd"
+    }
+   }
+  },
+  {
+   "version": "0.3.0",
+   "tag": "v0.3.0",
+   "prerelease": true,
+   "channel": "prerelease",
+   "published": "2026-12-02T01:28:54Z",
+   "sums": {
+    "url": "https://github.com/007darkmatter5/Couchbox/releases/download/v0.3.0/SHA256SUMS.txt",
+    "sha256": "1609422278e488e549d918cc54d9c844a25e9fd9f5fa2dabedfb577be52a0115"
+   },
+   "targets": {
+    "pc": {
+     "name": "couchbox-0.3.0-pc-update.ext4.xz",
+     "url": "https://github.com/007darkmatter5/Couchbox/releases/download/v0.3.0/couchbox-0.3.0-pc-update.ext4.xz",
+     "size": 495723128,
+     "sha256": "02e9eaf9ae00c21989846cd7a65b50a3b4fbb3f5f59559a75175100c1021c21b"
+    },
+    "pi4": {
+     "name": "couchbox-0.3.0-pi4-update.ext4.xz",
+     "url": "https://github.com/007darkmatter5/Couchbox/releases/download/v0.3.0/couchbox-0.3.0-pi4-update.ext4.xz",
+     "size": 458723160,
+     "sha256": "9466b30e85fa16aa1054716a38ca8411525e261eaab7963671f696a910d9ec69"
+    },
+    "pi5": {
+     "name": "couchbox-0.3.0-pi5-update.ext4.xz",
+     "url": "https://github.com/007darkmatter5/Couchbox/releases/download/v0.3.0/couchbox-0.3.0-pi5-update.ext4.xz",
+     "size": 458723160,
+     "sha256": "9466b30e85fa16aa1054716a38ca8411525e261eaab7963671f696a910d9ec69"
+    }
+   }
+  },
+  {
+   "version": "0.2.0",
+   "tag": "v0.2.0",
+   "prerelease": true,
+   "channel": "prerelease",
+   "published": "2026-12-01T22:24:16Z",
+   "sums": {
+    "url": "https://github.com/007darkmatter5/Couchbox/releases/download/v0.2.0/SHA256SUMS.txt",
+    "sha256": "9961bba326071826f6b863d43680029203d822febb915c401806fced82a54c64"
+   },
+   "targets": {
+    "pc": {
+     "name": "couchbox-0.2.0-pc-update.ext4.xz",
+     "url": "https://github.com/007darkmatter5/Couchbox/releases/download/v0.2.0/couchbox-0.2.0-pc-update.ext4.xz",
+     "size": 476359984,
+     "sha256": "33d50a79a91e004c7c0ff24bcdb2ace8fbd55d116f4855659ea4a29e5d7dab2d"
+    },
+    "pi4": {
+     "name": "couchbox-0.2.0-pi4-update.ext4.xz",
+     "url": "https://github.com/007darkmatter5/Couchbox/releases/download/v0.2.0/couchbox-0.2.0-pi4-update.ext4.xz",
+     "size": 450179156,
+     "sha256": "9694b822d28ef0b631b6f153c21d900a787468e0b6e6f90dea5f8623a39babe8"
+    },
+    "pi5": {
+     "name": "couchbox-0.2.0-pi5-update.ext4.xz",
+     "url": "https://github.com/007darkmatter5/Couchbox/releases/download/v0.2.0/couchbox-0.2.0-pi5-update.ext4.xz",
+     "size": 450179156,
+     "sha256": "9694b822d28ef0b631b6f153c21d900a787468e0b6e6f90dea5f8623a39babe8"
+    }
+   }
+  }
+ ]
+}

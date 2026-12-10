@@ -66,3 +66,21 @@ ol li{margin:.4rem 0}
 .site-footer{max-width:72rem;margin:2rem auto 0;padding:2rem 1.25rem 3rem;border-top:1px solid var(--tile-hi);color:var(--text3);font-size:.95rem}
 .site-footer p{margin:.3rem 0;max-width:none}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.button:hover,.navtile:hover,.navtile:focus-visible{transform:none}}
+.release{background:var(--tile);border-radius:var(--r);padding:1.5rem;margin:1.5rem 0}
+.release h2{margin:0 0 .5rem;font-size:clamp(1.4rem,1.1rem + 1.2vw,2rem)}
+.release h2 a.anchor{color:var(--text);text-decoration:none}
+.release h2 a.anchor:hover,.release h2 a.anchor:focus-visible{text-decoration:underline}
+.release h3{margin:1.2rem 0 .5rem}
+.release-meta{color:var(--text2);margin:.2rem 0 1rem;display:flex;flex-wrap:wrap;gap:.4rem .6rem;align-items:center;max-width:none}
+.release .notes{margin:.5rem 0 1rem;padding-left:1.3rem}
+.release .notes li{margin:.4rem 0;color:var(--text)}
+.release-empty{color:var(--text3)}
+.release-shots{margin:1rem 0}
+.release-shots .shot img{border:1px solid #3a4458}
+.downloads{margin-top:1rem}
+.downloads summary{cursor:pointer;color:var(--ring);font-weight:700;padding:.4rem 0}
+.downloads summary:focus-visible{outline:3px solid var(--ring);outline-offset:3px;border-radius:6px}
+table.files{border-spacing:0 .4rem}
+table.files th,table.files td{background:var(--bg);padding:.7rem .9rem}
+table.files td{overflow-wrap:anywhere}
+.latest{border:3px solid var(--tile-hi)}

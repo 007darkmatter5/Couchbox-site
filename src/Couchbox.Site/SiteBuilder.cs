@@ -11,6 +11,18 @@ public sealed class BuildOptions
     public string WwwRoot { get; set; } = "wwwroot";
     public string BaseUrl { get; set; } = "https://couchbox.app";
     public bool NoIndex { get; set; }
+    /// <summary>Do not use the network: read the saved Update list and skip release files and screenshots.</summary>
+    public bool Offline { get; set; }
+    public string UpdatesUrl { get; set; } = Releases.DefaultUpdatesUrl;
+    /// <summary>Read the Update list from this file instead of the network (for tests).</summary>
+    public string? UpdatesFile { get; set; }
+    /// <summary>Release file links must start with this (not a command-line option; tests change it).</summary>
+    public string DownloadPrefix { get; set; } = Releases.DefaultDownloadPrefix;
+    public string ApiUrl { get; set; } = Releases.DefaultApiUrl;
+    /// <summary>Saved copy of the Update list, used when it cannot be fetched.</summary>
+    public string SnapshotFile { get; set; } = "data/updates.snapshot.json";
+    /// <summary>Pictures kept in this repo (release-shots/&lt;version&gt;/), used when a release has none attached.</summary>
+    public string ShotsDir { get; set; } = "release-shots";
 }
 
 public sealed record Page(string Title, string Description, string Path, int Nav, string NavLabel, string Layout, string BodyMarkdown);
@@ -27,7 +39,8 @@ public static class SiteBuilder
         for (var i = 0; i < args.Length; i++)
         {
             if (args[i] == "--noindex") { o.NoIndex = true; continue; }
-            if (args[i] is not ("--out" or "--base-url" or "--content" or "--wwwroot"))
+            if (args[i] == "--offline") { o.Offline = true; continue; }
+            if (args[i] is not ("--out" or "--base-url" or "--content" or "--wwwroot" or "--updates-url" or "--updates-file" or "--api-url" or "--snapshot" or "--shots"))
             {
                 error = "Unknown option " + args[i];
                 return null;
@@ -40,6 +53,11 @@ public static class SiteBuilder
                 case "--base-url": o.BaseUrl = value; break;
                 case "--content": o.ContentDir = value; break;
                 case "--wwwroot": o.WwwRoot = value; break;
+                case "--updates-url": o.UpdatesUrl = value; break;
+                case "--updates-file": o.UpdatesFile = value; break;
+                case "--api-url": o.ApiUrl = value; break;
+                case "--snapshot": o.SnapshotFile = value; break;
+                case "--shots": o.ShotsDir = value; break;
             }
             i++;
         }
@@ -106,8 +124,22 @@ public static class SiteBuilder
         Directory.CreateDirectory(o.OutDir);
         if (Directory.Exists(o.WwwRoot)) CopyDir(o.WwwRoot, o.OutDir);
 
+        var releases = Releases.Load(o);
+        Releases.CollectScreenshots(o, releases);
+        foreach (var w in releases.Warnings)
+        {
+            Console.Error.WriteLine("warning: " + w);
+            if (Environment.GetEnvironmentVariable("GITHUB_ACTIONS") == "true")
+                Console.WriteLine("::warning title=Couchbox site::" + w.Replace("\r", " ").Replace("\n", " "));
+        }
+
         foreach (var p in pages)
-            Write(o.OutDir, p.Path, Layout(o, nav, p, Markdown.ToHtml(p.BodyMarkdown, md), true));
+        {
+            var html = Markdown.ToHtml(p.BodyMarkdown, md)
+                .Replace("<!--releases:changelog-->", Releases.RenderChangelog(releases))
+                .Replace("<!--releases:latest-->", Releases.RenderLatest(releases));
+            Write(o.OutDir, p.Path, Layout(o, nav, p, html, true));
+        }
 
         var notFound = new Page("Page not found", "That page does not exist.", "/404.html", 0, "", "page", "");
         var nfBody = "<div class=\"wrap\">\n<h1>Page not found</h1>\n<p>We could not find that page. Try the <a href=\"/\">Home page</a>.</p>\n</div>\n";

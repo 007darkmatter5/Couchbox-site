@@ -1,0 +1,92 @@
+name: deploy
+
+# Builds the site from the latest Couchbox releases and publishes it to Cloudflare Pages.
+#
+# Runs on: a push to main, a manual run, once a day (to pick up new Couchbox releases), and a
+# repository_dispatch event of type "couchbox-release" (so the Couchbox repo can ping it later).
+# It never runs on pull requests or pull_request_target, and it is not triggered by forks.
+#
+# Needs two repository secrets (Settings > Secrets and variables > Actions):
+#   CLOUDFLARE_API_TOKEN   a custom token with Account > Cloudflare Pages > Edit
+#   CLOUDFLARE_ACCOUNT_ID  the Cloudflare account ID
+# Without them the site still builds and the deploy step is skipped with a notice.
+#
+# Optional repository variables (Settings > Secrets and variables > Actions > Variables):
+#   SITE_INDEXABLE  set to "true" at go-live to allow search engines (default: noindex)
+#   SITE_BASE_URL   canonical address, default https://couchbox.app
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: "23 9 * * *"
+  repository_dispatch:
+    types: [couchbox-release]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.repository == '007darkmatter5/Couchbox-site'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          dotnet-version: 10.0.x
+      - name: Test
+        run: dotnet test
+      - name: Build site
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          SITE_INDEXABLE: ${{ vars.SITE_INDEXABLE }}
+          SITE_BASE_URL: ${{ vars.SITE_BASE_URL }}
+        run: |
+          args=(--out dist --base-url "${SITE_BASE_URL:-https://couchbox.app}")
+          if [ "$SITE_INDEXABLE" != "true" ]; then args+=(--noindex); fi
+          dotnet run --project src/Couchbox.Site -- "${args[@]}"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: site
+          path: dist/
+          if-no-files-found: error
+          retention-days: 7
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: site
+          path: dist
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - name: Deploy to Cloudflare Pages
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          COMMIT_SHA: ${{ github.sha }}
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            msg="Deploy skipped: add the repository secrets CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID to publish the site. The build itself passed."
+            echo "::notice title=Deploy skipped::$msg"
+            echo "$msg" >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          npx --yes wrangler@4.173.1 pages deploy dist \
+            --project-name=couchbox-site \
+            --branch=main \
+            --commit-hash="$COMMIT_SHA" \
+            --commit-message="Deploy from GitHub Actions" \
+            --commit-dirty=true

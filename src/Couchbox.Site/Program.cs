@@ -4,7 +4,7 @@ var options = SiteBuilder.ParseArgs(args, out var error);
 if (options is null)
 {
     Console.Error.WriteLine(error);
-    Console.Error.WriteLine("Usage: Couchbox.Site [--out dist] [--base-url https://couchbox.app] [--noindex] [--content content] [--wwwroot wwwroot]");
+    Console.Error.WriteLine("Usage: Couchbox.Site [--out dist] [--base-url https://couchbox.app] [--noindex] [--content content] [--wwwroot wwwroot] [--offline] [--snapshot data/updates.snapshot.json] [--shots release-shots]");
     return 2;
 }
 
