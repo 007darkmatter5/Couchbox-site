@@ -2,7 +2,7 @@
 title: Changelog
 description: Every Couchbox version, what changed in it, and where to download it.
 path: /changelog/
-nav: 5
+nav: 6
 ---
 <div class="wrap">
 

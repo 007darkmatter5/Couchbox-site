@@ -305,4 +305,171 @@ public class SiteTests
         Assert.DoesNotContain("elsewhere", html);
         Assert.Contains("couchbox-1.0.0-pc.img.xz", html);
     }
+
+    // ---------- W3: How will it run? ----------
+
+    static string Read(string outDir, string rel) => File.ReadAllText(Path.Combine(outDir, rel.Replace('/', Path.DirectorySeparatorChar)));
+
+    [Fact]
+    public void FrontMatter_ScriptKeyIsParsed()
+    {
+        var p = SiteBuilder.ParsePage("---\ntitle: T\npath: /t/\nscript: /js/a.js, /js/b.js\n---\nbody", "t.md");
+        Assert.Equal("/js/a.js, /js/b.js", p.Scripts);
+        Assert.Equal("", SiteBuilder.ParsePage("---\ntitle: T\npath: /t/\n---\nbody", "t.md").Scripts);
+    }
+
+    [Fact]
+    public void HowWillItRun_IsBuilt_InNavAfterHardware_AndInSitemap()
+    {
+        var o = BuildTo(false);
+        var html = Read(o, "how-will-it-run/index.html");
+        Assert.Contains("<h1>How will it run?</h1>", html);
+        Assert.Contains("id=\"dropzone\"", html);
+        Assert.Contains("accept=\".txt,text/plain\"", html);
+        Assert.Contains("aria-live=\"polite\"", html);
+        Assert.Contains("<noscript>", html);
+        Assert.Contains("<strong>Your file stays on this page.</strong> Nothing is uploaded or sent anywhere. We only read the hardware lines, and we throw away your PC's name and everything else personal.", html);
+        Assert.Contains("https://couchbox.app/how-will-it-run/", Read(o, "sitemap.xml"));
+        var home = Read(o, "index.html");
+        var nav = home[home.IndexOf("<nav aria-label=\"Main\">", StringComparison.Ordinal)..];
+        nav = nav[..nav.IndexOf("</nav>", StringComparison.Ordinal)];
+        var order = new[] { "/features/", "/hardware/", "/how-will-it-run/", "/download/", "/changelog/" }
+            .Select(p => nav.IndexOf("href=\"" + p + "\"", StringComparison.Ordinal)).ToArray();
+        Assert.All(order, i => Assert.True(i >= 0));
+        Assert.Equal(order.OrderBy(i => i).ToArray(), order);
+    }
+
+    [Fact]
+    public void ScriptTags_OnlyOnPagesThatAskForThem_InOrder()
+    {
+        var o = BuildTo(false);
+        var html = Read(o, "how-will-it-run/index.html");
+        var a = html.IndexOf("<script src=\"/js/hwcheck.js\" defer></script>", StringComparison.Ordinal);
+        var b = html.IndexOf("<script src=\"/js/how-will-it-run.js\" defer></script>", StringComparison.Ordinal);
+        Assert.True(a > 0 && b > a, "hwcheck.js must come first");
+        Assert.True(a > html.IndexOf("</footer>", StringComparison.Ordinal), "scripts go at the end of the body");
+        foreach (var f in Directory.GetFiles(o, "*.html", SearchOption.AllDirectories).Where(f => !f.Contains("how-will-it-run")))
+            Assert.DoesNotContain("<script", File.ReadAllText(f));
+        // no inline scripts and no inline styles anywhere
+        foreach (var f in Directory.GetFiles(o, "*.html", SearchOption.AllDirectories))
+        {
+            var t = File.ReadAllText(f);
+            Assert.DoesNotMatch(new Regex("<script(?![^>]*\\ssrc=)"), t);
+            Assert.DoesNotContain(" style=\"", t);
+            Assert.DoesNotMatch(new Regex("\\son[a-z]+=\""), t);
+        }
+    }
+
+    [Fact]
+    public void Headers_AllowOnlyOwnScripts_AndCacheJsAndData()
+    {
+        var h = Read(BuildTo(false), "_headers");
+        Assert.Contains("script-src 'self'", h);
+        Assert.Contains("connect-src 'self'", h);
+        Assert.DoesNotContain("unsafe-inline", h);
+        Assert.DoesNotContain("unsafe-eval", h);
+        Assert.Contains("default-src 'none'", h);
+        Assert.Matches(new Regex("/js/\\*\\s+Cache-Control: public, max-age=3600"), h);
+        Assert.Matches(new Regex("/data/\\*\\s+Cache-Control: public, max-age=3600"), h);
+    }
+
+    [Fact]
+    public void Ratings_AreCopied_AreValidJson_WithConsistentIds()
+    {
+        var o = BuildTo(false);
+        using var doc = System.Text.Json.JsonDocument.Parse(Read(o, "data/hardware-ratings.json"));
+        var root = doc.RootElement;
+        var ids = root.GetProperty("systems").EnumerateArray().Select(s => s.GetProperty("id").GetString()!).ToList();
+        Assert.Equal(ids.Count, ids.Distinct().Count());
+        foreach (var cls in root.GetProperty("gamesByClass").EnumerateObject())
+            foreach (var group in new[] { "well", "might", "heavy" })
+                foreach (var id in cls.Value.GetProperty(group).EnumerateArray())
+                    Assert.Contains(id.GetString(), ids);
+        Assert.True(File.Exists(Path.Combine(o, "js", "hwcheck.js")));
+        Assert.True(File.Exists(Path.Combine(o, "js", "how-will-it-run.js")));
+    }
+
+    [Fact]
+    public void Features_CheckYourPc_MovedToToday_OtherLaterCardsUntouched()
+    {
+        var f = File.ReadAllText(Path.Combine(Root(), "content", "features.md"));
+        var later = f[f.IndexOf("<section class=\"later\"", StringComparison.Ordinal)..];
+        Assert.DoesNotContain("How will it run on my PC?", later);
+        foreach (var t in new[] { "MAME arcade games", "Steam games", "A Media tile", "A controller map" })
+            Assert.Contains("<h3>" + t + "</h3>", later);
+        var laterCards = Regex.Matches(later, "card card-later").Count;
+        Assert.Equal(4, laterCards);
+        var today = f[..f.IndexOf("<h2>A look at the screens</h2>", StringComparison.Ordinal)];
+        Assert.Contains("<h3>Check your PC</h3>", today);
+        Assert.Contains("Tested on real hardware", today);
+    }
+
+    [Fact]
+    public void Privacy_PageExists_AndIsLinkedFromEveryFooter()
+    {
+        var o = BuildTo(false);
+        var p = Read(o, "privacy/index.html");
+        Assert.Contains("No cookies", p);
+        Assert.Contains("Cloudflare", p);
+        Assert.Contains("opt-in", p);
+        Assert.Contains("https://couchbox.app/privacy/", Read(o, "sitemap.xml"));
+        foreach (var file in Directory.GetFiles(o, "*.html", SearchOption.AllDirectories))
+            Assert.Contains("<a href=\"/privacy/\">Privacy</a>", File.ReadAllText(file));
+        // privacy is not in the main navigation
+        var home = Read(o, "index.html");
+        var nav = home[home.IndexOf("<nav aria-label=\"Main\">", StringComparison.Ordinal)..];
+        Assert.DoesNotContain("/privacy/", nav[..nav.IndexOf("</nav>", StringComparison.Ordinal)]);
+    }
+
+    [Fact]
+    public void Home_HasHowWillItRunButtonAndTile()
+    {
+        var home = Read(BuildTo(false), "index.html");
+        Assert.Contains("<a class=\"button button-quiet\" href=\"/how-will-it-run/\">How will it run?</a>", home);
+        Assert.Contains("<span class=\"navtile-title\">How will it run?</span><span>Check your PC in a minute.</span>", home);
+        Assert.Contains("href=\"/how-will-it-run/\"", Read(BuildTo(false), "hardware/index.html"));
+    }
+
+    [Fact]
+    public void BrowserScripts_HaveNoStorageNoSendingNoInnerHtml()
+    {
+        var js = Path.Combine(Root(), "wwwroot", "js");
+        foreach (var file in Directory.GetFiles(js, "*.js"))
+        {
+            var t = File.ReadAllText(file);
+            foreach (var bad in new[] { "innerHTML", "outerHTML", "insertAdjacentHTML", "document.write", "localStorage", "sessionStorage", "indexedDB", "document.cookie", "sendBeacon", "XMLHttpRequest", "WebSocket", "eval(", "new Function", "import(" })
+                Assert.False(t.Contains(bad), Path.GetFileName(file) + " uses " + bad);
+        }
+        var page = File.ReadAllText(Path.Combine(js, "how-will-it-run.js"));
+        Assert.Single(Regex.Matches(page, "fetch\\("));
+        Assert.Contains("fetch('/data/hardware-ratings.json'", page);
+        Assert.DoesNotContain("fetch(", File.ReadAllText(Path.Combine(js, "hwcheck.js")));
+    }
+
+    [Fact]
+    public void Repo_HasNoPrivateDetails()
+    {
+        // The strings are built from pieces so this file does not contain them.
+        var forbidden = new[]
+        {
+            "DESKTOP-8" + "PF" + "M6G0", "AS" + "Rock", "Z790" + "M", "192" + ".168.", "lv" + "426", "ts" + ".net", "Unraid" + "Hive",
+        };
+        var root = Root();
+        var self = Path.GetFullPath(Path.Combine(root, "tests", "Couchbox.Site.Tests", "SiteTests.cs"));
+        var skipDirs = new[] { "bin", "obj", "dist", ".git", "TestResults" };
+        var binary = new[] { ".png", ".webp", ".jpg", ".jpeg", ".gif", ".ico", ".xz", ".zip", ".woff", ".woff2" };
+        var hits = new List<string>();
+        foreach (var file in Directory.EnumerateFiles(root, "*", SearchOption.AllDirectories))
+        {
+            var rel = Path.GetRelativePath(root, file);
+            if (rel.Split(Path.DirectorySeparatorChar).Any(part => skipDirs.Contains(part))) continue;
+            if (Path.GetFullPath(file) == self || binary.Contains(Path.GetExtension(file).ToLowerInvariant())) continue;
+            var bytes = File.ReadAllBytes(file);
+            if (Array.IndexOf(bytes, (byte)0) >= 0) continue;
+            var text = System.Text.Encoding.UTF8.GetString(bytes);
+            foreach (var f in forbidden)
+                if (text.Contains(f, StringComparison.OrdinalIgnoreCase)) hits.Add(rel + " contains a private detail (" + f.Length + " characters)");
+        }
+        Assert.True(hits.Count == 0, string.Join("\n", hits));
+    }
 }

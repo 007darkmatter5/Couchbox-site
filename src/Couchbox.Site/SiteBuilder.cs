@@ -25,7 +25,7 @@ public sealed class BuildOptions
     public string ShotsDir { get; set; } = "release-shots";
 }
 
-public sealed record Page(string Title, string Description, string Path, int Nav, string NavLabel, string Layout, string BodyMarkdown);
+public sealed record Page(string Title, string Description, string Path, int Nav, string NavLabel, string Layout, string BodyMarkdown, string Scripts = "");
 
 public static class SiteBuilder
 {
@@ -93,7 +93,8 @@ public static class SiteBuilder
         var nav = meta.TryGetValue("nav", out var n) && int.TryParse(n, out var ni) ? ni : 0;
         meta.TryGetValue("nav_label", out var label);
         meta.TryGetValue("layout", out var layout);
-        return new Page(title, desc ?? "", path, nav, label ?? title, layout ?? "page", body);
+        meta.TryGetValue("script", out var script);
+        return new Page(title, desc ?? "", path, nav, label ?? title, layout ?? "page", body, script ?? "");
     }
 
     static string OutFile(string outDir, string path)
@@ -162,7 +163,7 @@ public static class SiteBuilder
 
     const string Headers = """
 /*
-  Content-Security-Policy: default-src 'none'; img-src 'self'; style-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+  Content-Security-Policy: default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; connect-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: accelerometer=(), camera=(), geolocation=(), gyroscope=(), microphone=(), payment=(), usb=()
@@ -172,6 +173,12 @@ public static class SiteBuilder
   Cache-Control: public, max-age=3600
 
 /css/*
+  Cache-Control: public, max-age=3600
+
+/js/*
+  Cache-Control: public, max-age=3600
+
+/data/*
   Cache-Control: public, max-age=3600
 
 https://:project.pages.dev/*
@@ -227,7 +234,10 @@ https://:version.:project.pages.dev/*
         sb.Append("</ul>\n</nav>\n</header>\n");
         sb.Append("<main id=\"main\">\n").Append(body).Append("</main>\n");
         sb.Append("<footer class=\"site-footer\">\n<p><strong>Couchbox is early software.</strong></p>\n");
-        sb.Append("<p><a href=\"").Append(GitHubRepo).Append("\">Couchbox on GitHub</a> · MIT licence · <a href=\"").Append(SiteRepo).Append("\">This website on GitHub</a></p>\n</footer>\n</body>\n</html>\n");
+        sb.Append("<p><a href=\"").Append(GitHubRepo).Append("\">Couchbox on GitHub</a> · MIT licence · <a href=\"").Append(SiteRepo).Append("\">This website on GitHub</a> · <a href=\"/privacy/\">Privacy</a></p>\n</footer>\n");
+        foreach (var src in p.Scripts.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries))
+            sb.Append("<script src=\"").Append(E(src)).Append("\" defer></script>\n");
+        sb.Append("</body>\n</html>\n");
         return sb.ToString();
     }
 }

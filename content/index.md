@@ -11,7 +11,7 @@ layout: home
 <section class="hero">
 <h1>A small TV box that boots straight into big, simple tiles.</h1>
 <p class="lead">Couchbox is a free, open-source system for a living-room PC or Raspberry Pi. No desktop, no Linux on screen, just your TV.</p>
-<p class="buttons"><a class="button" href="/download/">Download</a> <a class="button button-quiet" href="/features/">See the features</a></p>
+<p class="buttons"><a class="button" href="/download/">Download</a> <a class="button button-quiet" href="/features/">See the features</a> <a class="button button-quiet" href="/how-will-it-run/">How will it run?</a></p>
 </section>
 
 <p class="notice"><strong>Early software.</strong> Couchbox is early, pre-release software. It works, but expect rough edges. Please keep that in mind before you install it on a machine you rely on.</p>
@@ -32,6 +32,7 @@ layout: home
 <ul class="tiles navtiles">
 <li><a class="navtile" href="/features/"><span class="navtile-title">Features</span><span>What Couchbox can do today.</span></a></li>
 <li><a class="navtile" href="/hardware/"><span class="navtile-title">Supported hardware</span><span>What it runs on, and what we have tested.</span></a></li>
+<li><a class="navtile" href="/how-will-it-run/"><span class="navtile-title">How will it run?</span><span>Check your PC in a minute.</span></a></li>
 <li><a class="navtile" href="/download/"><span class="navtile-title">Download</span><span>How to put it on a USB stick or SD card.</span></a></li>
 </ul>
 

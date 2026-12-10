@@ -118,6 +118,15 @@ nav: 2
 </ul>
 </section>
 
+<section class="card">
+<h3>Check your PC</h3>
+<ul>
+<li>A quick guess about your Windows PC, made in your browser from what it shares, on the <a href="/how-will-it-run/">How will it run?</a> page.</li>
+<li>An exact check from a dxdiag file you choose. It is read in your browser and nothing is sent anywhere.</li>
+<li>Every answer says "Tested on real hardware" or "Estimated", so you can see how far to trust it.</li>
+</ul>
+</section>
+
 </div>
 
 <h2>A look at the screens</h2>
@@ -149,7 +158,6 @@ nav: 2
 <li class="card card-later"><span class="label-later">Not yet</span><h3>Steam games</h3><p>PC only. An early plan.</p></li>
 <li class="card card-later"><span class="label-later">Not yet</span><h3>A Media tile</h3><p>This tile will allow you to reference your Radarr, Sonarr and Lidarr instances and monitor their status and activities.</p></li>
 <li class="card card-later"><span class="label-later">Not yet</span><h3>A controller map</h3><p>Pick buttons for each game system. Being built now.</p></li>
-<li class="card card-later"><span class="label-later">Not yet</span><h3>"How will it run on my PC?"</h3><p>A check on this website.</p></li>
 </ul>
 </section>
 

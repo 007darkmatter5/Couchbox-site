@@ -1,0 +1,189 @@
+{
+  "schema": "couchbox-hardware-ratings/1",
+  "updated": "2026-12-10",
+  "about": "One file for the 'How will it run?' page. The game-system lists below copy the TV's 'Status > What this box can run' lists (CanRunAudit in the Couchbox repo) word for word. Change both together.",
+
+  "tested": [
+    {
+      "id": "geekom-it15",
+      "name": "GEEKOM IT15",
+      "description": "GEEKOM IT15 mini PC (Intel Core Ultra 5 225H, Intel Arc graphics)",
+      "cpuMatch": "Core(TM) Ultra 5 225H",
+      "cpuThreads": 14,
+      "gpuVendorId": "8086",
+      "gpuDeviceIds": ["7D51"],
+      "couchboxVersion": "0.6.29",
+      "testedOn": "2026-12-10",
+      "testedItems": ["drawing", "retro:nes", "hdmi"],
+      "testedNotes": {
+        "drawing": "Drawing with the Intel graphics chip worked on its own (Couchbox 0.6.29).",
+        "retro:nes": "A NES game ran smooth at 60 frames a second, with the whole box about 99% idle.",
+        "hdmi": "Sound over HDMI worked. The TV link ran at 4K 30 Hz."
+      }
+    }
+  ],
+
+  "similarTo": {
+    "tested": "geekom-it15",
+    "description": "Intel Core Ultra processor with Intel Arc built-in graphics (same family as the tested GEEKOM IT15)",
+    "cpuRegex": "Core(?:\\(TM\\))? Ultra",
+    "gpuRegex": "Intel.*Arc"
+  },
+
+  "systems": [
+    { "id": "nes", "name": "NES", "weight": "light" },
+    { "id": "snes", "name": "SNES", "weight": "light" },
+    { "id": "gb", "name": "Game Boy", "weight": "light" },
+    { "id": "gbc", "name": "Game Boy Color", "weight": "light" },
+    { "id": "gba", "name": "Game Boy Advance", "weight": "light" },
+    { "id": "n64", "name": "Nintendo 64", "weight": "mid" },
+    { "id": "nds", "name": "Nintendo DS", "weight": "mid" },
+    { "id": "gamecube", "name": "GameCube", "weight": "heavy" },
+    { "id": "wii", "name": "Wii", "weight": "heavy" },
+    { "id": "3ds", "name": "3DS", "weight": "heavy" },
+    { "id": "sms", "name": "Master System", "weight": "light" },
+    { "id": "gg", "name": "Game Gear", "weight": "light" },
+    { "id": "genesis", "name": "Genesis", "weight": "light" },
+    { "id": "segacd", "name": "Sega CD", "weight": "light" },
+    { "id": "32x", "name": "32X", "weight": "light" },
+    { "id": "saturn", "name": "Saturn", "weight": "mid" },
+    { "id": "dreamcast", "name": "Dreamcast", "weight": "mid" },
+    { "id": "psx", "name": "PlayStation", "weight": "mid" },
+    { "id": "ps2", "name": "PlayStation 2", "weight": "heavy" },
+    { "id": "psp", "name": "PSP", "weight": "mid" },
+    { "id": "pce", "name": "PC Engine", "weight": "light" },
+    { "id": "pcecd", "name": "PC Engine CD", "weight": "light" },
+    { "id": "neogeo", "name": "Neo Geo", "weight": "light" },
+    { "id": "arcade", "name": "Arcade", "weight": "light" },
+    { "id": "mame", "name": "MAME", "weight": "mid" },
+    { "id": "atari2600", "name": "Atari 2600", "weight": "light" },
+    { "id": "dos", "name": "DOS", "weight": "light" },
+    { "id": "virtualboy", "name": "Virtual Boy", "weight": "light" },
+    { "id": "wonderswan", "name": "WonderSwan", "weight": "light" }
+  ],
+
+  "gamesByClass": {
+    "pc": {
+      "well": ["nes","snes","gb","gbc","gba","n64","nds","gamecube","sms","gg","genesis","segacd","32x","dreamcast","psx","psp","pce","pcecd","neogeo","arcade","atari2600","dos","virtualboy","wonderswan"],
+      "might": ["wii","ps2","saturn"],
+      "heavy": ["3ds"],
+      "notes": { "ps2": "lighter games only", "3ds": "not playable yet" },
+      "listNote": "This list was written for a box like the GEEKOM IT15. A weaker PC might do less."
+    },
+    "pi4": {
+      "well": ["nes","snes","gb","gbc","gba","sms","gg","genesis","segacd","32x","psx","pce","pcecd","neogeo","arcade","atari2600","dos","virtualboy","wonderswan"],
+      "might": ["nds","n64","psp","saturn","dreamcast","mame"],
+      "heavy": ["gamecube","wii","ps2","3ds"],
+      "notes": { "psx": "at 1x" }
+    },
+    "pi5": {
+      "well": ["nes","snes","gb","gbc","gba","sms","gg","genesis","segacd","32x","psx","pce","pcecd","neogeo","arcade","atari2600","dos","virtualboy","wonderswan","nds","n64","psp"],
+      "might": ["saturn","dreamcast","mame","gamecube"],
+      "heavy": ["wii","ps2","3ds"],
+      "notes": { "psx": "at 1x", "psp": "at 1x", "gamecube": "lighter games only" }
+    },
+    "vm": {
+      "well": ["nes","snes","gb","gbc","gba","sms","gg","genesis"],
+      "might": [],
+      "heavy": ["n64","nds","gamecube","wii","psx","ps2","psp","saturn","dreamcast","arcade","mame","dos","3ds"]
+    }
+  },
+
+  "rules": {
+    "weakPc": {
+      "maxThreads": 3,
+      "maxRamGb": 3,
+      "text": "This PC has very little processor power or memory, so the middle and heavy game systems are moved down one step. This is a rule of thumb, not a measurement."
+    },
+    "softwareDrawing": {
+      "text": "Couchbox only draws with the graphics chip on Intel graphics for now. With AMD and NVIDIA graphics it draws with the processor, and we have not tested that. The game lists still follow the TV's list, so the heavier systems may be slower than shown."
+    },
+    "vmNames": ["VMware","VirtualBox","Hyper-V","QXL","Parallels","Virtio","Red Hat","Bochs","Microsoft Hyper-V"],
+    "ignoreGpuNames": ["Microsoft Basic Render","Microsoft Remote Display","Microsoft Basic Display","Remote Display","Citrix","Parsec","Virtual Display","Indirect Display","Meta Virtual","Oculus Virtual","DisplayLink"]
+  },
+
+  "text": {
+    "levelOneBanner": "This is a guess from what your browser tells us. For an exact answer, use the dxdiag check below.",
+    "testedLabel": "Tested on real hardware",
+    "estimatedLabel": "Estimated",
+    "bootUefi": "This PC starts in UEFI mode, which the Couchbox PC image needs.",
+    "bootLegacy": "This PC starts in the old BIOS mode. The Couchbox PC image needs UEFI, so it would need a change in the PC's start-up settings, and an old PC may not have UEFI at all.",
+    "bootUnknown": "We can't tell if this PC starts in UEFI mode. The Couchbox PC image needs UEFI. Most PCs from about 2012 on have it.",
+    "armPc": "This looks like an ARM PC. The Couchbox PC image is for x86_64 PCs only, so it will not start here.",
+    "vmPc": "This looks like a virtual machine. Couchbox can run in one for trying it out, but video is software only and it is not a good box for Plex or for games beyond the 8-bit and 16-bit systems.",
+    "plexPassLine": "Hardware transcoding in Plex also needs a Plex Pass on the server account.",
+    "transcodeExplained": "That means it can convert a video into a different format for another TV or phone, using the graphics chip, not just the processor.",
+    "plexNotInstalled": "Plex is not part of Couchbox yet, so this is about what the hardware could do, not something we have run.",
+    "plexIntel": [
+      "This PC has Intel graphics, so it should be able to hardware-transcode with Intel Quick Sync. %transcodeExplained%",
+      "Couchbox has not yet transcoded a real video on a PC to confirm it."
+    ],
+    "plexNvidia": [
+      "This PC has an NVIDIA graphics card with NVENC, NVIDIA's built-in video encoder, so Plex on a normal Windows or Linux PC could hardware-transcode with it. %transcodeExplained%",
+      "Couchbox does not use NVIDIA's video engine yet, so on Couchbox today Plex would use the processor for transcoding. Playing a file as it is, with no transcoding, does not need it."
+    ],
+    "plexNvidiaOld": [
+      "This NVIDIA card looks too old to have NVENC, the video encoder. Plex would use the processor for transcoding."
+    ],
+    "plexAmd": [
+      "This PC has AMD graphics. Plex can hardware-transcode on some AMD cards on Linux, and Couchbox will say so on the box when it can check. Today it has not been tested here.",
+      "On Couchbox today Plex would use the processor for transcoding."
+    ],
+    "plexSoftware": [
+      "We can't see any hardware video help that Couchbox could use on this PC, so video would be software only. Plex would use the processor."
+    ],
+    "plexVm": [
+      "This is a virtual machine, so video is software only. It is not a good box for Plex transcoding."
+    ],
+    "plexPi": [
+      "A Raspberry Pi cannot hardware-transcode for Plex. A later Plex app on it would be for playing files as they are."
+    ],
+    "plexCpuStrong": "The processor has plenty of threads, so software transcoding of ordinary 1080p video should be fine for a stream or two.",
+    "plexCpuOk": "The processor can do some software transcoding of 1080p video, but not many streams at once.",
+    "plexCpuWeak": "The processor is small, so software transcoding would struggle. Playing files as they are is fine.",
+    "drawingIntel": "Couchbox draws its menus and games with this graphics chip.",
+    "drawingSoftware": "Couchbox would draw with the processor here. It works, but it is not the fast path and we have not tested it on this kind of graphics.",
+    "drawingVm": "Couchbox draws with the processor in a virtual machine.",
+    "drawingUnknown": "We can't tell which graphics chip you have, so we can't say how Couchbox would draw.",
+    "hdmi4k": "Couchbox works at 4K. On the tested GEEKOM, the link to the TV ran at 4K 30 Hz. Some TVs need an HDMI setting turned on for 4K at 60 Hz. On Samsung TVs it is often called \"Input Signal Plus\".",
+    "hdmiNote": "What you see here is your own screen. Your TV and the HDMI cable are what matter for the TV.",
+    "headlineGood": "This PC looks like a good fit for Couchbox.",
+    "headlineMaybe": "Couchbox should start on this PC, but there are a few things to watch.",
+    "headlineNo": "Couchbox will not start on this PC.",
+    "headlineUnknown": "We can only guess a little from your browser.",
+    "detailTested": "This is the same kind of PC we tested: %description%. Some parts below are tested on it. The rest is an estimate.",
+    "detailSimilar": "This is close to the tested GEEKOM IT15, but it is not the same PC, so everything below is an estimate.",
+    "detailGeneric": "We have not tested a PC like this with Couchbox, so everything below is an estimate from its parts.",
+    "labelEstimatedSimilar": "Estimated (similar to the tested %name%)",
+    "hiddenGpu": "Your browser hides your graphics chip's name. Use the exact check below.",
+    "softwareGpuL1": "Your browser is drawing in software, so it can't show us your real graphics chip. Use the exact check below.",
+    "onlyBasicGpu": "The only graphics adapter in this file is a basic or virtual one from Windows. It is not your real graphics chip. A graphics driver may be missing, so we can't rate the graphics.",
+    "gpuUsed": "We rated the strongest graphics chip: %name%%kind%.",
+    "alsoFound": "Also found: %list%",
+    "builtIn": "built-in",
+    "separateCard": "separate card",
+    "drawingIntelInstead": "Couchbox would most likely draw with the Intel built-in graphics. We have not tested a PC with two graphics chips, so we do not know if the %vendor% card would be used.",
+    "plexTwoChips": "Two different video engines are present. The Intel one is what Couchbox can use for Plex today.",
+    "unsupportedImages": "Couchbox images are for x86_64 PCs and Raspberry Pi only.",
+    "macPc": "This looks like a Mac with Apple graphics. Couchbox images are for x86_64 PCs and Raspberry Pi only, so it will not start on a Mac with an Apple chip.",
+    "onlyThreadsKnown": "Your browser shows us the number of processor threads and a rough memory figure, nothing more.",
+    "retroToday": "Couchbox plays NES and SNES games today. The lists below say how heavy each system is for this kind of hardware, like the TV's \"What this box can run\" page.",
+    "retroUnknownGpu": "We can't see your graphics chip, so the lists below are the ones for a normal PC and may be too hopeful.",
+    "retroVm": "In a virtual machine only the lightest systems are a fit.",
+    "bootX64": "The Couchbox PC image is for 64-bit Intel or AMD PCs, which is what this looks like.",
+    "screenLine": "Your screen: %mode%.",
+    "screenBrowser": "Your screen, as your browser sees it: %mode%.",
+    "hdmiUnknown": "We can't see the link to your TV from here.",
+    "cards": {
+      "overall": "Couchbox on this PC",
+      "drawing": "Menus and screen drawing",
+      "boot": "Can it start Couchbox?",
+      "plex": "Plex playback and transcoding",
+      "retro": "Retro games by system",
+      "hdmi": "4K and HDMI",
+      "later": "Coming later"
+    },
+    "groups": { "well": "Should run well", "might": "Might run", "heavy": "Too heavy" },
+    "comingLater": "Steam and MAME are not in Couchbox yet. Steam is only a plan. On built-in graphics, only light, older and indie games would be a fit."
+  }
+}

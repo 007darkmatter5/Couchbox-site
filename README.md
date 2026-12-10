@@ -2,7 +2,7 @@
 
 The public website for [Couchbox](https://github.com/007darkmatter5/Couchbox), a free, open-source TV appliance OS.
 
-This repo holds a small static site generator (.NET) and the site's content. It turns Markdown pages into plain HTML. The site uses no JavaScript, no external fonts and no trackers.
+This repo holds a small static site generator (.NET) and the site's content. It turns Markdown pages into plain HTML. The pages are plain HTML. The only JavaScript is the "How will it run?" check, which runs in the visitor's browser and sends nothing anywhere. The site uses no external fonts and no trackers.
 
 ## Build it
 

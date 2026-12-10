@@ -54,6 +54,6 @@ nav_label: Supported hardware
 <h2>What you need to install</h2>
 <p>A USB stick for a PC, or an SD card for a Pi. See <a href="/download/">Download</a> for the steps.</p>
 
-<p class="note">A "How will it run on my PC?" check is planned for this site (see <a href="/features/#coming-later">Coming later</a> on the Features page).</p>
+<p class="note">Want to know how Couchbox might run on your own PC? Try <a href="/how-will-it-run/">How will it run?</a>. It is a quick check that runs in your browser. Nothing is sent anywhere.</p>
 
 </div>

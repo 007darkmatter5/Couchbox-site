@@ -2,7 +2,7 @@
 title: Download
 description: How to put Couchbox on a USB stick or SD card, using Windows.
 path: /download/
-nav: 4
+nav: 5
 ---
 <div class="wrap">
 
