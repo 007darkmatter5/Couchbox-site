@@ -54,6 +54,9 @@ nav_label: Supported hardware
 <h2>What you need to install</h2>
 <p>A USB stick for a PC, or an SD card for a Pi. See <a href="/download/">Download</a> for the steps.</p>
 
+<h2>Controllers and remotes</h2>
+<p>See <a href="/devices/">Known compatible devices</a> for the controllers, remotes, keyboards and mice we have tried.</p>
+
 <p class="note">Want to know how Couchbox might run on your own PC? Try <a href="/how-will-it-run/">How will it run?</a>. It is a quick check that runs in your browser. Nothing is sent anywhere.</p>
 
 </div>

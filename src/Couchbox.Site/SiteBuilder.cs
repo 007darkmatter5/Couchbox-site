@@ -257,7 +257,7 @@ https://:version.:project.pages.dev/*
         sb.Append("</ul>\n</nav>\n</header>\n");
         sb.Append("<main id=\"main\">\n").Append(body).Append("</main>\n");
         sb.Append("<footer class=\"site-footer\">\n<p><strong>Couchbox is early software.</strong></p>\n");
-        sb.Append("<p><a href=\"").Append(GitHubRepo).Append("\">Couchbox on GitHub</a> · MIT licence · <a href=\"").Append(SiteRepo).Append("\">This website on GitHub</a> · <a href=\"/privacy/\">Privacy</a></p>\n</footer>\n");
+        sb.Append("<p><a href=\"").Append(GitHubRepo).Append("\">Couchbox on GitHub</a> · MIT licence · <a href=\"").Append(SiteRepo).Append("\">This website on GitHub</a> · <a href=\"/devices/\">Known compatible devices</a> · <a href=\"/privacy/\">Privacy</a></p>\n</footer>\n");
         foreach (var src in p.Scripts.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries))
             sb.Append("<script src=\"").Append(E(Asset(src))).Append("\" defer></script>\n");
         sb.Append("</body>\n</html>\n");

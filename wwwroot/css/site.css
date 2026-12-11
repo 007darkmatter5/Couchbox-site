@@ -59,6 +59,16 @@ tbody td:last-child{border-radius:0 var(--r) var(--r) 0}
 .chip{display:inline-block;border-radius:999px;padding:.2em .8em;font-size:.9rem;font-weight:700}
 .chip-good{background:#12301c;color:var(--good);border:1px solid var(--good)}
 .chip-warn{background:#2a2110;color:var(--warm);border:1px solid var(--warm)}
+.chip-partly{background:#10283a;color:#8fd0ff;border:1px solid #8fd0ff}
+.chip-muted{background:var(--tile-hi);color:var(--text2);border:1px solid #6f7b90}
+ul.device-cards{list-style:none;margin:0;padding:0}
+.device h3{margin-top:0}
+.device dl{margin:0;display:grid;gap:.55rem}
+.device dl>div{display:flex;flex-wrap:wrap;align-items:baseline;gap:.3rem .8rem}
+.device dt{color:var(--text3);font-size:.9rem;flex:0 0 9.5rem}
+.device dd{margin:0;max-width:none}
+.device .device-note{display:block;margin-top:.4rem;padding-top:.7rem;border-top:1px solid var(--tile-hi)}
+.device .device-note dd{color:var(--text2);margin-top:.2rem}
 code{font-family:"Liberation Mono",Consolas,monospace;background:var(--tile);padding:.1em .35em;border-radius:6px;font-size:.9em;overflow-wrap:anywhere}
 pre{background:var(--tile);padding:1rem;border-radius:12px;overflow-x:auto}
 pre code{padding:0;background:none}
